@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aethelgard:susano_chestplate",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": true
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§cSusano'o Chestplate"
+      },
+      "minecraft:icon": "aethelgard_susano_chestplate",
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 16,
+        "dispensable": false
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 30
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      },
+      "minecraft:durability": {
+        "max_durability": 1184,
+        "damage_chance": {
+          "min": 100,
+          "max": 100
+        }
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor"
+        ]
+      }
+    }
+  }
+}

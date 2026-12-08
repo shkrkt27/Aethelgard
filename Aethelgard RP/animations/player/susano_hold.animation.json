@@ -1,0 +1,17 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.susano.hold": {
+      "loop": true,
+      "bones": {
+        "rightItem": {
+          "rotation": [
+            "79.3639 * (v.is_first_person ?? 0)",
+            "-61.2604 * (v.is_first_person ?? 0)",
+            "128.4258 * (v.is_first_person ?? 0)"
+          ]
+        }
+      }
+    }
+  }
+}

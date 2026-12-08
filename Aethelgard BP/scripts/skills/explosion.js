@@ -1,0 +1,236 @@
+import { system, world } from "@minecraft/server";
+import { activeCasting } from "../core/active_casting.js";
+import { SPELL_COST } from "../core/mana.js";
+import { showExplosionImpact } from "./explosion_impact.js";
+import { createExplosionRitual } from "./explosion_ritual.js";
+
+const RANGE = 300;
+const RADIUS = 30;
+const DAMAGE = 350;
+const DETONATION_TICK = 100;
+const RECOVERY_TICK = 130;
+const POSE_CONTROLLER = "controller.animation.aethelgard.explosion_pose";
+const AREA_PREFIX = "aethelgard_explosion_";
+const BLAST_POWER = 8;
+const SIDE_BLASTS = [[3, 0], [-3, 0], [0, 3], [0, -3]];
+const CHANTS = [
+    ["Darkness blacker than black and darker than dark...", "Awaken and bring forth ruin!"],
+    ["Crimson-black blaze, king of myriad worlds...", "Burn everything to ashes!"],
+    ["Oh source of all destruction...", "Gather your power and obliterate my enemies!"],
+    ["Heed my call, ultimate magic of destruction...", "Show them the true meaning of despair!"],
+    ["By the power of the Crimson Demons...", "Let the heavens fall and the earth shatter!"],
+    ["Crimson flames that burn the darkest night...", "Unleash your fury upon this cursed land!"],
+    ["O majestic light of ultimate ruin...", "Hear my plea and manifest your true form!"],
+    ["From the depths of the abyss, I summon the crimson star...", "Descend and eradicate all that stands before me!"]
+];
+
+function offset(center, x, y, z) {
+    return { x: center.x + x, y: center.y + y, z: center.z + z };
+}
+
+function playAt(dimension, sound, location, volume, pitch = 1) {
+    try { dimension.playSound(sound, location, { volume, pitch }); }
+    catch { /* Sound playback is independent of the spell. */ }
+}
+
+function playPose(player, pose) {
+    try {
+        if (!player.isValid) return;
+        player.playAnimation("animation.aethelgard.explosion." + pose, {
+            controller: POSE_CONTROLLER, stopExpression: "!q.is_alive || q.any_animation_finished", blendOutTime: 0.1
+        });
+    } catch { /* The ritual and detonation can run without a client pose. */ }
+}
+
+export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, isHelperEntity, buildUnitRing }) {
+    const ritual = createExplosionRitual({ buildUnitRing, spawnParticleSafe });
+    const casts = new Map();
+    let areaSequence = 0;
+
+    function releaseArea(identifier) {
+        try {
+            const manager = world.tickingAreaManager;
+            if (manager.hasTickingArea(identifier)) manager.removeTickingArea(identifier);
+        } catch { /* The pending area may already be gone. */ }
+    }
+
+    function retainChunks(cast) {
+        const { center, dimension, areaId, playerId } = cast;
+        const bounds = { dimension, from: offset(center, -RADIUS, 0, -RADIUS), to: offset(center, RADIUS, 0, RADIUS) };
+        try {
+            const manager = world.tickingAreaManager;
+            if (!manager.hasCapacity(bounds)) return;
+            manager.createTickingArea(areaId, bounds).then(() => {
+                if (casts.get(playerId) !== cast) releaseArea(areaId);
+            }).catch(() => { /* The spell can still resolve in loaded chunks. */ });
+        } catch { /* The world may be at its transient-area limit. */ }
+    }
+
+    function cleanOrphans() {
+        try {
+            for (const area of world.tickingAreaManager.getAllTickingAreas()) {
+                if (area.identifier.startsWith(AREA_PREFIX)) releaseArea(area.identifier);
+            }
+        } catch { /* The transient-area manager is still starting. */ }
+    }
+
+    function cancel(playerId) {
+        const cast = casts.get(playerId);
+        if (!cast) return;
+        casts.delete(playerId);
+        activeCasting.delete(playerId);
+        if (system.currentTick - cast.started < RECOVERY_TICK) playPose(cast.player, "cancel");
+        releaseArea(cast.areaId);
+    }
+
+    function targets(cast) {
+        return getEntitiesSafe(cast.dimension, cast.ground, RADIUS)
+            .filter(entity => entity.id !== cast.playerId && entity.typeId !== "minecraft:item" &&
+                entity.typeId !== "minecraft:xp_orb" && !isHelperEntity(entity));
+    }
+
+    function start(player) {
+        const playerId = player.id;
+        if (!player.isValid || activeCasting.has(playerId) || casts.has(playerId)) return false;
+        if (manaPool.get(player) < SPELL_COST.explosion) {
+            player.sendMessage(`§cNot enough Mana for Explosion! (Requires ${SPELL_COST.explosion} Mana)`);
+            playAt(player.dimension, "note.bass", player.location, 1);
+            return false;
+        }
+
+        let block;
+        try { block = player.getBlockFromViewDirection({ maxDistance: RANGE })?.block.location; }
+        catch { /* The target chunk may have unloaded. */ }
+        if (!block) {
+            player.sendMessage(`§cTarget too far! Aim at a visible surface (Max ${RANGE} blocks).`);
+            return false;
+        }
+        const dimension = player.dimension;
+        const ground = offset(block, 0.5, 0, 0.5);
+        const center = offset(ground, 0, 1.1, 0);
+        center.y = Math.min(center.y, dimension.heightRange.max - 0.05);
+        if (!manaPool.spend(player, SPELL_COST.explosion)) return false;
+
+        const areaId = AREA_PREFIX + system.currentTick.toString(36) + "_" + (++areaSequence).toString(36);
+        const cast = {
+            player, playerId, dimension, center, ground, areaId, started: system.currentTick,
+            circles: ritual.createCircles(), chant: CHANTS[Math.floor(Math.random() * CHANTS.length)]
+        };
+        casts.set(playerId, cast);
+        activeCasting.add(playerId);
+        retainChunks(cast);
+        playPose(player, "cast");
+        return true;
+    }
+
+    function charge(cast, tick) {
+        const { player, center, dimension } = cast;
+        const refresh = tick === 1 || tick % 10 === 0;
+        for (const entity of targets(cast)) {
+            try {
+                entity.teleport(entity.location, { dimension });
+                if (refresh) entity.addEffect("slowness", 40, { amplifier: 255, showParticles: false });
+            } catch { /* The target may leave between the query and the effect. */ }
+        }
+
+        if (tick === 20 || tick === 50) {
+            const line = cast.chant[tick === 20 ? 0 : 1];
+            player.sendMessage(`§f[${player.nameTag || player.name}] §f${line}`);
+        }
+        if (tick === 80) {
+            player.sendMessage("§c§lEXPLOSION!!!");
+            playAt(dimension, "aethelgard.explosion_voice", player.location, 5);
+        }
+        if (tick % 5 === 0) {
+            const { min, max } = dimension.heightRange;
+            const bottom = Math.max(-90, Math.ceil((min - center.y) / 3) * 3);
+            for (let y = bottom; y <= 120 && center.y + y < max; y += 3) {
+                spawnParticleSafe(dimension, "aethelgard:explosion_beam", offset(center, 0, y, 0));
+            }
+        }
+        if (tick >= 20 && tick % 4 === 0) {
+            playAt(dimension, "random.orb", center, 1, 1.5 + Math.random() * 0.5);
+            playAt(dimension, "block.amethyst_block.chime", center, 1, 1 + Math.random());
+        }
+        ritual.paint(dimension, center, player.location, cast.circles, tick);
+    }
+
+    function terrainBlast(cast, at) {
+        try {
+            cast.dimension.createExplosion(at, BLAST_POWER, {
+                causesFire: true, breaksBlocks: true, allowUnderwater: false, source: cast.player
+            });
+        } catch { /* Other blast points can still resolve. */ }
+        try { cast.dimension.spawnEntity("minecraft:lightning_bolt", at); }
+        catch { /* Keep the terrain blast if lightning is unavailable. */ }
+    }
+
+    function shakeNearby(cast) {
+        const { dimension, center, player } = cast;
+        const radius = 80;
+        let shookCaster = false;
+        try {
+            for (const listener of dimension.getPlayers({ location: center, maxDistance: radius })) {
+                try {
+                    const { x, y, z } = listener.location;
+                    const distance = Math.hypot(x - center.x, y - center.y, z - center.z);
+                    const strength = 0.15 + 0.61 * Math.max(0, 1 - distance / radius);
+                    listener.runCommand(`camerashake add @s ${strength.toFixed(2)} 0.75 positional`);
+                    if (listener.id === cast.playerId) shookCaster = true;
+                } catch { /* Camera feedback is optional. */ }
+            }
+        } catch { /* The cast can still resolve without nearby listeners. */ }
+        if (!shookCaster) {
+            try { player.runCommand("camerashake add @s 0.17 0.35 positional"); }
+            catch { /* The caster may be leaving. */ }
+        }
+    }
+
+    function detonate(cast) {
+        showExplosionImpact(cast.dimension, cast.center, cast.player, spawnParticleSafe, playAt);
+        shakeNearby(cast);
+        for (const entity of targets(cast)) {
+            try { entity.applyDamage(DAMAGE, { cause: "magic", damagingEntity: cast.player }); }
+            catch { /* Other targets can still take damage. */ }
+        }
+        terrainBlast(cast, cast.center);
+    }
+
+    function aftershock(cast, tick) {
+        if (tick === 4) {
+            for (const [x, z] of SIDE_BLASTS) terrainBlast(cast, offset(cast.center, x, 0, z));
+        } else if (tick === 8) {
+            for (const [x, z] of [[8, -8], [-8, 8]]) {
+                try { cast.dimension.spawnEntity("minecraft:lightning_bolt", offset(cast.center, x, 0, z)); }
+                catch { /* The blast can still resolve without lightning. */ }
+            }
+        } else if (tick === 20) {
+            try {
+                for (const item of cast.dimension.getEntities({ type: "minecraft:item", location: cast.center, maxDistance: 15 })) {
+                    try { item.remove(); } catch { /* The drop may already be gone. */ }
+                }
+            } catch { /* Unloaded drops are left alone. */ }
+        }
+    }
+
+    function update() {
+        for (const [id, cast] of casts) {
+            const elapsed = system.currentTick - cast.started;
+            try {
+                const { player, dimension } = cast;
+                if (!player.isValid || player.dimension.id !== dimension.id ||
+                    (player.getComponent("minecraft:health")?.currentValue ?? 0) <= 0 || elapsed >= RECOVERY_TICK) {
+                    cancel(id);
+                } else if (elapsed === DETONATION_TICK) {
+                    detonate(cast);
+                } else if (elapsed > DETONATION_TICK) {
+                    aftershock(cast, elapsed - DETONATION_TICK);
+                } else if (elapsed > 0) {
+                    charge(cast, elapsed);
+                }
+            } catch { cancel(id); }
+        }
+    }
+
+    return { start, update, cancel, cleanOrphans };
+}

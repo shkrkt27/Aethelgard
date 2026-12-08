@@ -1,0 +1,74 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:chronos_shatter",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/chronos_shard"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "variable.chronos_width = variable.chronos_width ?? 0.5; variable.chronos_height = variable.chronos_height ?? 0.9;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 42
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_box": {
+        "half_dimensions": [
+          "variable.chronos_width",
+          "variable.chronos_height",
+          "variable.chronos_width"
+        ],
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": "math.random(2.2, 6.8)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.45, 0.9)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -2.4,
+          0
+        ],
+        "linear_drag_coefficient": 1.1
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)",
+        "rotation_rate": "math.random(-260, 260)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.16 + variable.particle_random_1 * 0.12",
+          "0.34 + variable.particle_random_2 * 0.22"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 32,
+          "texture_height": 32,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            32,
+            32
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1.0,
+          0.96,
+          0.78,
+          "math.clamp((1 - variable.particle_age / variable.particle_lifetime) * 2.8, 0, 1)"
+        ]
+      }
+    }
+  }
+}

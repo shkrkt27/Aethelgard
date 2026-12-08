@@ -1,0 +1,93 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aethelgard:solar_circle",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "aethelgard:yaw": {
+          "type": "float",
+          "range": [-180.0, 180.0],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "aethelgard:pitch": {
+          "type": "float",
+          "range": [-90.0, 90.0],
+          "default": 0.0,
+          "client_sync": true
+        },
+        "aethelgard:closing": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "aethelgard:remove": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "aethelgard_solar_circle",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          { "width": 0, "height": 0, "pivot": [0, 0, 0] }
+        ]
+      },
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "breathes_lava": true,
+        "breathes_solids": true,
+        "generates_bubbles": false
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:transient": {},
+      "minecraft:timer": {
+        "looping": false,
+        "time": 18.0,
+        "time_down_event": {
+          "event": "aethelgard:despawn"
+        }
+      }
+    },
+    "events": {
+      "aethelgard:despawn": {
+        "add": {
+          "component_groups": [
+            "aethelgard:remove"
+          ]
+        }
+      }
+    }
+  }
+}
