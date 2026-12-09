@@ -1,0 +1,23 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.aethelgard.ruin_echo": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "ignore_lighting": true,
+      "color": {
+        "r": 0.22,
+        "g": 0.62,
+        "b": 1.0,
+        "a": 0.42
+      }
+    }
+  }
+}

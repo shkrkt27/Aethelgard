@@ -1,0 +1,308 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "aethelgard.explosion_impact_crack": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/explosion_impact_crack",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.explosion_impact_rumble": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/explosion_impact_rumble",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.explosion_impact_pulse": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/explosion_impact_pulse",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.explosion_voice": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/explosion_voice",
+          "volume": 4.0,
+          "stream": true,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.0": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/00",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.1": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/01",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.2": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/02",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.3": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/03",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.4": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/04",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.5": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/05",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.6": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/06",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.7": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/07",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.8": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/08",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.9": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/09",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.10": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/10",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.11": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/11",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.12": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/12",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.13": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/13",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.14": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/14",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.15": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/15",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.16": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/16",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.17": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/17",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.18": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/18",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.19": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/19",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.20": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/20",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.solar_fire.21": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/solar_fire/21",
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.amaterasu_voice": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/amaterasu_voice",
+          "volume": 4.0,
+          "stream": true,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.amaterasu_cast_sfx": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/amaterasu_cast_sfx",
+          "volume": 4.0,
+          "stream": true,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.chronos_cast_sfx": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/chronos_cast_sfx",
+          "volume": 4.0,
+          "stream": true,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.chronos_tick_sfx": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/chronos_tick_sfx",
+          "volume": 3.0,
+          "stream": false,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.chronos_shatter_sfx": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/chronos_shatter_sfx",
+          "volume": 4.0,
+          "stream": true,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "aethelgard.susano.swing_open": {
+      "category": "player",
+      "sounds": [
+        "sounds/aethelgard/susano/swing_open"
+      ]
+    },
+    "aethelgard.susano.swing_return": {
+      "category": "player",
+      "sounds": [
+        "sounds/aethelgard/susano/swing_return"
+      ]
+    }
+  }
+}
