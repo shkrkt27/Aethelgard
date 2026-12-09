@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "Aethelgard Sorcery",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "spell_catalyst_texture": {
+      "textures": "textures/items/spell_catalyst"
+    },
+    "aethelgard_susano_sword": {
+      "textures": "textures/items/susano_sword"
+    },
+    "aethelgard_susano_helmet": {
+      "textures": "textures/items/susano_helmet"
+    },
+    "aethelgard_susano_chestplate": {
+      "textures": "textures/items/susano_chestplate"
+    },
+    "aethelgard_susano_leggings": {
+      "textures": "textures/items/susano_leggings"
+    },
+    "aethelgard_susano_boots": {
+      "textures": "textures/items/susano_boots"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.susano_sword.first": {
+      "loop": true,
+      "bones": {
+        "grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "scale": 0.62
+        }
+      }
+    },
+    "animation.aethelgard.susano_sword.third": {
+      "loop": true,
+      "bones": {
+        "grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.87
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:explosion_ground_dust",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/explosion/explosion_burst"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 30
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_disc": {
+        "radius": 7.4,
+        "plane_normal": [0, 1, 0],
+        "surface_only": false,
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": "math.random(5, 22)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(1.42, 3.10)"
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)",
+        "rotation_rate": "math.random(-67, 67)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [0, 1, 0],
+        "linear_drag_coefficient": 1.19
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": ["1.15 + variable.particle_random_2 * 2.3 + variable.particle_age * 3.3", "0.85 + variable.particle_random_2 * 1.7 + variable.particle_age * 2.13"],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 512,
+          "texture_height": 512,
+          "uv": [256, 256],
+          "uv_size": [256, 256]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_age / variable.particle_lifetime",
+          "gradient": {
+            "0.0": "#A2FFD490",
+            "0.25": "#96EDA987",
+            "0.59": "#64C6A5A8",
+            "1.0": "#00B5A4A8"
+          }
+        }
+      }
+    }
+  }
+}

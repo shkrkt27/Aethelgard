@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aethelgard:target_mark",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/target_mark"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.target_mark"
+      },
+      "animations": {
+        "billboard": "animation.aethelgard.target_mark_billboard",
+        "float": "animation.aethelgard.target_mark_float",
+        "enter": "animation.aethelgard.target_mark_enter",
+        "hold": "animation.aethelgard.target_mark_hold",
+        "exit": "animation.aethelgard.target_mark_exit",
+        "state_ctrl": "controller.animation.aethelgard.target_mark"
+      },
+      "scripts": {
+        "animate": [
+          "billboard",
+          "float",
+          "state_ctrl"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aethelgard.target_mark"
+      ]
+    }
+  }
+}

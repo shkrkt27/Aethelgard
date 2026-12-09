@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:chronos_wave_shard",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/chronos_shard"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "variable.chronos_wave_x = variable.chronos_wave_x ?? 0; variable.chronos_wave_y = variable.chronos_wave_y ?? 1; variable.chronos_wave_z = variable.chronos_wave_z ?? 0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 3
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_box": {
+        "half_dimensions": [
+          0.32,
+          0.32,
+          0.32
+        ],
+        "direction": [
+          "variable.chronos_wave_x",
+          "variable.chronos_wave_y",
+          "variable.chronos_wave_z"
+        ]
+      },
+      "minecraft:particle_initial_speed": "math.random(2.5, 6.2)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.32, 0.55)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          0.25,
+          0
+        ],
+        "linear_drag_coefficient": 0.6
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)",
+        "rotation_rate": "math.random(-140, 140)"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.14 + variable.particle_random_1 * 0.09",
+          "0.28 + variable.particle_random_2 * 0.16"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 32,
+          "texture_height": 32,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            32,
+            32
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          0.82,
+          0.97,
+          1.0,
+          "math.clamp((1 - variable.particle_age / variable.particle_lifetime) * 3.2, 0, 1)"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:fog_settings": {
+    "description": {
+      "identifier": "aethelgard:fog_amaterasu_crimson"
+    },
+    "distance": {
+      "air": {
+        "fog_start": 0.0,
+        "fog_end": 26.0,
+        "fog_color": "#6E050A",
+        "render_distance_type": "fixed"
+      },
+      "weather": {
+        "fog_start": 0.0,
+        "fog_end": 22.0,
+        "fog_color": "#5C0408",
+        "render_distance_type": "fixed"
+      },
+      "water": {
+        "fog_start": 0.0,
+        "fog_end": 18.0,
+        "fog_color": "#4A0307",
+        "render_distance_type": "fixed"
+      }
+    }
+  }
+}

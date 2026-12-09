@@ -1,0 +1,43 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aethelgard:susano_helmet",
+      "menu_category": {
+        "category": "none",
+        "is_hidden_in_commands": true
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "§cSusano'o Helmet"
+      },
+      "minecraft:icon": "aethelgard_susano_helmet",
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.head",
+        "protection": 6,
+        "dispensable": false
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_head",
+        "value": 30
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      },
+      "minecraft:durability": {
+        "max_durability": 814,
+        "damage_chance": {
+          "min": 100,
+          "max": 100
+        }
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_armor"
+        ]
+      }
+    }
+  }
+}

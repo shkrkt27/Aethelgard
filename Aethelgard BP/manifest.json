@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aethelgard Sorcery",
+    "description": "This mod was largely created by Gemini and ChatGPT, with Shidouâ€”also known as @Shkrkt.27â€”serving as the originator and tester.",
+    "uuid": "d3f2a891-b4c6-4e12-87a1-5d9c3e4f7b2a",
+    "version": [
+      1,
+      21,
+      7
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      40
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "574cccd1-65e3-4f90-b2ba-4116309efe8d",
+      "version": [
+        1,
+        21,
+        7
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "e7b8c9a0-1f2d-45a9-b3c4-6e8d1f2a3b4c",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        21,
+        7
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.8.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "f1a2b3c4-d5e6-47f8-a9b0-c1d2e3f4a5b6",
+      "version": [
+        1,
+        21,
+        7
+      ]
+    }
+  ]
+}
