@@ -1,0 +1,9 @@
+{
+  "name": "aethelgard-sorcery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules --test --test-isolation=none tests/*.test.mjs",
+    "package": "python3 tools/package_addon.py"
+  }
+}

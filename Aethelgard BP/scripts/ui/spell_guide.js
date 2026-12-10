@@ -1,6 +1,7 @@
 import { ActionFormData } from "@minecraft/server-ui";
 import { SPELL_COST } from "../core/mana.js";
 import { ECHO_CONFIG } from "../skills/echoes_of_ruin.js";
+import { GRAVITATION_CONFIG } from "../skills/gravitation_pull.js";
 
 const GUIDE_PREFIX = "§0§1§2§4§r";
 const TOPICS = [
@@ -56,6 +57,11 @@ const TOPICS = [
         skill: 6,
         id: "Sihir pengendali waktu yang membuka jam langit agung dan membekukan proyektil serta target di dalam domain.\n\n• Aktivasi & Durasi: Tekan Gunakan untuk memunculkan jam langit selama 1,2 detik lalu membekukan domain radius 32 blok hingga 10 menit; tekan Gunakan lagi untuk melepas medan lebih awal. Memberi Speed II kepada perapal.\n• Proyektil & Target: Membekukan semua jenis proyektil di udara tanpa terkecuali (pukul proyektil beku untuk membelokkan arahnya; proyektil melesat lagi saat waktu berjalan). Mob dan pemain diseleksi lewat sistem target terpusat — target yang sudah dibekukan tetap berhenti sampai durasi stasis habis, sedangkan mob pasif dan pemain tanpa Mark Target tetap bebas bergerak.",
         en: "Temporal domain magic that manifests a celestial horologium to suspend projectiles and hostile targets in time.\n\n• Activation & Duration: Press Use for a 1.2-second invocation before freezing a 32-block domain for up to 10 minutes; press Use again to end stasis early. Grants Speed II to the caster.\n• Projectiles & Targets: Freezes all airborne projectiles unconditionally (punch frozen projectiles to redirect them; they resume velocity on release). Mobs and players are selected via the centralized target system — once frozen, targets remain stopped until stasis ends, while unmarked passive mobs and players remain free."
+    },
+    {
+        skill: 7,
+        id: `Tarikan gravitasi tanpa damage yang mengumpulkan target bermark ke jarak pukul pengguna.\n\n• Aktivasi & Jangkauan: Pilih Gravitation Pull di Spell Wheel lalu tekan Gunakan. Menarik hanya target dengan Mark Target milikmu, dari semua arah dalam radius ${GRAVITATION_CONFIG.radius} blok. Musuh tanpa mark tidak ikut tertarik. Tidak memerlukan bidikan.\n• Dorongan Fisik: Berlangsung hingga ${GRAVITATION_CONFIG.durationTicks / 20} detik; target jauh mendapat dorongan lebih kuat dan target dekat direm menuju jarak sekitar ${GRAVITATION_CONFIG.stopDistance} blok. Tidak memakai teleportasi, ledakan, atau damage. Dinding tetap menghalangi; target beku Chronos dilewati. Target yang sudah sampai bebas bergerak dan menerima knockback serangan seperti biasa.\n• Mana & Visual: ${GRAVITATION_CONFIG.manaCost} mana per aktivasi. Jika tidak ada target yang memenuhi syarat, mana tidak terpakai. Asap putih bawaan Minecraft mengalir dari tepi area dan dari target menuju pengguna. Absolute Boundary sementara melewatkan target tarikan selama skill aktif.`,
+        en: `A non-damaging gravitational pull that gathers marked targets into the caster's melee range.\n\n• Activation & Range: Select Gravitation Pull in the Spell Wheel and press Use. Pulls only targets carrying YOUR Mark Target, in every direction within ${GRAVITATION_CONFIG.radius} blocks. Unmarked hostiles are excluded. No aiming required.\n• Physical Impulse: Lasts up to ${GRAVITATION_CONFIG.durationTicks / 20} seconds; distant targets receive a stronger push and nearby targets brake toward roughly ${GRAVITATION_CONFIG.stopDistance} blocks. No teleportation, explosions, or damage. Walls still block movement; Chronos-frozen targets are skipped. Once caught, targets move and receive attack knockback normally.\n• Mana & Visuals: ${GRAVITATION_CONFIG.manaCost} mana per cast. If there are no eligible targets, the spell costs no mana. Vanilla white smoke streams inward from the edge of the area and from targets toward the caster. Absolute Boundary temporarily exempts pulled targets while the skill is active.`
     },
     {
         title: { id: "Susano'o", en: "Susano'o" },

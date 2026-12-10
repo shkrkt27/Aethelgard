@@ -13,7 +13,8 @@ import { SUSANO_LIGHT } from "./core/susano_light.js";
 import { createAmaterasu } from "./skills/amaterasu/amaterasu.js";
 import { createSafeTeleport } from "./core/safe_teleport.js";
 import { createChronosStasis, CHRONOS_DIAL_ID } from "./skills/chronos/chronos_stasis.js";
-import { createSpellWheel } from "./ui/spell_wheel.js";
+import { createSpellWheel, SPELL_WHEEL_SKILLS } from "./ui/spell_wheel.js";
+import { createGravitationPull } from "./skills/gravitation_pull.js";
 import { AMATERASU_PROBE_ID, TARGET_MARK_ENTITY_ID, createTargetSelector } from "./core/target_selector.js";
 
 // ========================================================
@@ -21,7 +22,7 @@ import { AMATERASU_PROBE_ID, TARGET_MARK_ENTITY_ID, createTargetSelector } from 
 // ========================================================
 const TWO_PI = Math.PI * 2;
 const SOLAR_CIRCLE_ID = "aethelgard:solar_circle";
-const SKILL_NAMES = ["Fire Charge", "Explosion", "Absolute Boundary", "Solar Beam", "Echoes of Ruin", "Amaterasu", "Chronos Stasis"];
+const SKILL_NAMES = SPELL_WHEEL_SKILLS.map(skill => skill.name);
 
 const SOLAR_BEAM_RADIUS = 1.5;
 const SOLAR_CHARGE_TICKS = 50; // 2.5s synchronized with animation.aethelgard.solar_charge
@@ -195,6 +196,10 @@ const amaterasu = createAmaterasu({
 const safeTeleport = createSafeTeleport({ world, manaPool, activeCasting, playLoudSound, spawnParticleSafe });
 const chronosStasis = createChronosStasis({
     world, manaPool, activeCasting, targetSelector, playLoudSound, spawnParticleSafe, getEntitiesSafe, MolangVariableMap
+});
+const gravitationPull = createGravitationPull({
+    manaPool, activeCasting, targetSelector, playLoudSound, spawnParticleSafe,
+    isFrozenEntity: entityId => chronosStasis.isFrozenEntity(entityId)
 });
 
 function renderPlayerHud(player, currentMana = manaPool.get(player), sneakTicks = playerSneakTime.get(player.id) || 0, mainhand) {
@@ -633,6 +638,12 @@ world.afterEvents.itemUse.subscribe((event) => {
     else if (activeSkill === 6) {
         system.run(() => chronosStasis.activateOrDetonate(source));
     }
+    // --------------------------------------------------------
+    // [SKILL 7] GRAVITATION PULL (marked targets only, no damage)
+    // --------------------------------------------------------
+    else if (activeSkill === 7) {
+        system.run(() => gravitationPull.cast(source));
+    }
 });
 
 // ========================================================
@@ -665,6 +676,7 @@ system.runInterval(() => {
     echoesOfRuin.update(players);
     amaterasu.update(players);
     chronosStasis.update(players);
+    gravitationPull.update(players);
     for (const player of players) {
         try {
             const playerId = player.id;
@@ -720,7 +732,7 @@ system.runInterval(() => {
 
                 const entities = getEntitiesSafe(dim, pLoc, 5.5);
                 for (const ent of entities) {
-                    if (ent.id === playerId || isHelperEntity(ent) || ent.typeId === "minecraft:item" || ent.typeId === "minecraft:xp_orb" || chronosStasis.isFrozenEntity(ent.id)) continue;
+                    if (ent.id === playerId || isHelperEntity(ent) || ent.typeId === "minecraft:item" || ent.typeId === "minecraft:xp_orb" || chronosStasis.isFrozenEntity(ent.id) || gravitationPull.isPullingTarget(playerId, ent.id)) continue;
                     let dx = ent.location.x - pLoc.x, dz = ent.location.z - pLoc.z, mag = Math.sqrt(dx * dx + dz * dz);
                     if (mag < 3.5) {
                         if (mag === 0) { dx = 1; dz = 0; mag = 1; }
@@ -791,6 +803,7 @@ world.afterEvents.playerSpawn.subscribe((event) => {
 
     safeTeleport.cancel(player.id);
     explosion.cancel(player.id);
+    gravitationPull.cancel(player.id);
     const amaterasuRecovered = amaterasu.resetPlayer(player);
     const chronosRecovered = chronosStasis.resetPlayer(player);
     playerSolarCleanup.get(player.id)?.(false);
@@ -819,6 +832,8 @@ world.afterEvents.playerLeave.subscribe((event) => {
 
     safeTeleport.cancel(id);
     explosion.cancel(id);
+    gravitationPull.cancel(id);
+    gravitationPull.forgetEntity(id);
     playerSolarCleanup.get(id)?.(false);
     echoesOfRuin.clear(id);
     amaterasu.cancel(id, true);
@@ -832,11 +847,13 @@ world.afterEvents.playerLeave.subscribe((event) => {
     playerSneakTime.delete(id);
 });
 world.afterEvents.entityDie.subscribe((event) => {
+    gravitationPull.forgetEntity(event.deadEntity.id);
     if (event.deadEntity.typeId === "minecraft:player") {
         spellWheel.cancel(event.deadEntity.id, event.deadEntity);
 
         safeTeleport.cancel(event.deadEntity.id);
         explosion.cancel(event.deadEntity.id);
+        gravitationPull.cancel(event.deadEntity.id);
         playerSolarCleanup.get(event.deadEntity.id)?.(false);
         playerInfinity.set(event.deadEntity.id, false);
         clearBoundaryEffects(event.deadEntity);
@@ -857,6 +874,8 @@ world.afterEvents.playerDimensionChange.subscribe((event) => {
     playerSneakTime.delete(event.player.id);
     safeTeleport.cancel(event.player.id);
     explosion.cancel(event.player.id);
+    gravitationPull.cancel(event.player.id);
+    gravitationPull.forgetEntity(event.player.id);
     playerSolarCleanup.get(event.player.id)?.(false);
     amaterasu.resetPlayer(event.player);
     chronosStasis.resetPlayer(event.player);

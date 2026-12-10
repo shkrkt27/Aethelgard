@@ -84,7 +84,7 @@
         "wheel_backdrop": {
           "type": "image",
           "texture": "textures/ui/aethelgard_wheel_bg",
-          "size": [212, 212],
+          "size": [236, 224],
           "anchor_from": "center",
           "anchor_to": "center",
           "offset": [0, -3],
@@ -104,54 +104,60 @@
             {
               "slot_0@server_form.aethelgard_wheel_node": {
                 "collection_index": 0,
-                "offset": [0, -78]
+                "offset": [0, -84]
               }
             },
             {
               "slot_1@server_form.aethelgard_wheel_node": {
                 "collection_index": 1,
-                "offset": [68, -52]
+                "offset": [66, -64]
               }
             },
             {
               "slot_2@server_form.aethelgard_wheel_node": {
                 "collection_index": 2,
-                "offset": [88, 0]
+                "offset": [100, -15]
               }
             },
             {
               "slot_3@server_form.aethelgard_wheel_node": {
                 "collection_index": 3,
-                "offset": [68, 52]
+                "offset": [88, 36]
               }
             },
             {
               "slot_4@server_form.aethelgard_wheel_node": {
                 "collection_index": 4,
-                "offset": [0, 78]
+                "offset": [35, 79]
               }
             },
             {
               "slot_5@server_form.aethelgard_wheel_node": {
                 "collection_index": 5,
-                "offset": [-68, 52]
+                "offset": [-35, 79]
               }
             },
             {
               "slot_6@server_form.aethelgard_wheel_node": {
                 "collection_index": 6,
-                "offset": [-88, 0]
+                "offset": [-88, 36]
               }
             },
             {
               "slot_7@server_form.aethelgard_wheel_node": {
                 "collection_index": 7,
-                "offset": [-68, -52]
+                "offset": [-100, -15]
+              }
+            },
+            {
+              "slot_8@server_form.aethelgard_wheel_node": {
+                "collection_index": 8,
+                "offset": [-66, -64]
               }
             },
             {
               "slot_guide@server_form.aethelgard_wheel_node": {
-                "collection_index": 9,
+                "collection_index": 10,
                 "anchor_from": "top_right",
                 "anchor_to": "top_right",
                 "offset": [-6, 6],
@@ -163,7 +169,7 @@
             },
             {
               "slot_center@server_form.aethelgard_wheel_node": {
-                "collection_index": 8,
+                "collection_index": 9,
                 "offset": [0, 0],
                 "$node_size": [54, 42],
                 "$default_btn_tex": "textures/ui/aethelgard_center_default",

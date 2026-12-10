@@ -58,6 +58,13 @@ export const SPELL_WHEEL_SKILLS = Object.freeze([
         shortName: "Chronos",
         manaCost: 450,
         icon: "textures/ui/skills/chronos_stasis"
+    }),
+    Object.freeze({
+        id: 7,
+        name: "Gravitation Pull",
+        shortName: "Grav. Pull",
+        manaCost: SPELL_COST.gravitationPull,
+        icon: "textures/items/ender_pearl"
     })
 ]);
 

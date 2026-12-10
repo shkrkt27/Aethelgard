@@ -7,6 +7,7 @@ export const SPELL_COST = Object.freeze({
     solarBeam: 200,
     echoesOfRuin: 150,
     amaterasu: 300,
+    gravitationPull: 100,
     susano: 700,
     susanoFireCombo: 20
 });
