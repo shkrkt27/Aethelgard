@@ -2,6 +2,14 @@
 
 Add-on Minecraft Bedrock dengan Behavior Pack (BP) dan Resource Pack (RP).
 
+## Pengembangan dan kredit
+
+Aethelgard Sorcery dikembangkan dengan kontribusi AI yang substansial pada kode dan aset mod.
+
+- [Shidouuy](https://github.com/shkrkt27) menggagas proyek, mengarahkan pengembangan, dan menguji mod di Minecraft Bedrock.
+- [Gemini](https://github.com/gemini-code-assist) turut mengembangkan mod.
+- [OpenAI Codex](https://github.com/codex) mengembangkan efek visual dan suara Gravitation Pull, ikon skill di Spell Wheel dan panduan, serta format notifikasi skill.
+
 ## Versi 1.21.10 — Gravitation Pull
 
 - Pilih **Grav. Pull** di Spell Wheel, lalu gunakan Arcane Core Catalyst.
