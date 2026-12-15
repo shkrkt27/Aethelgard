@@ -1,0 +1,66 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:gravity_compression_ring",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/vfx/gravitation_pull/gravity_particles"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.gravity_size = v.gravity_size ?? 1; v.gravity_strength = v.gravity_strength ?? 0.64; v.gravity_r = v.gravity_r ?? 1; v.gravity_g = v.gravity_g ?? 1; v.gravity_b = v.gravity_b ?? 1; v.gravity_x = v.gravity_x ?? 0; v.gravity_y = v.gravity_y ?? 0; v.gravity_z = v.gravity_z ?? 1; v.gravity_speed = v.gravity_speed ?? 7;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "v.gravity_x",
+          "v.gravity_y",
+          "v.gravity_z"
+        ]
+      },
+      "minecraft:particle_initial_speed": "math.max(0.004, v.gravity_speed)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.2
+      },
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "4 * v.gravity_size * (1 - 0.45 * math.pow(math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 2.6))",
+          "4 * v.gravity_size * (1 - 0.45 * math.pow(math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 2.6))"
+        ],
+        "facing_camera_mode": "direction_z",
+        "direction": {
+          "mode": "derive_from_velocity",
+          "min_speed_threshold": 0.0001
+        },
+        "uv": {
+          "texture_width": 256,
+          "texture_height": 256,
+          "uv": [
+            96,
+            0
+          ],
+          "uv_size": [
+            64,
+            64
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.gravity_r",
+          "v.gravity_g",
+          "v.gravity_b",
+          "v.gravity_strength * (1 - math.pow(math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 1.45))"
+        ]
+      }
+    }
+  }
+}

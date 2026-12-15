@@ -1,0 +1,487 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.tsukumo.fx_hold": {
+      "loop": true,
+      "bones": {
+        "firstview": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "position": [
+            0,
+            -1,
+            0
+          ]
+        },
+        "needle_glow_rig": {
+          "position": [
+            0,
+            -1,
+            -1
+          ],
+          "scale": [
+            0.82,
+            0.86,
+            1.0
+          ]
+        }
+      }
+    },
+    "animation.aethelgard.tsukumo.fx_idle_glow": {
+      "loop": true,
+      "animation_length": 0.45,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.tsukumo.c1_cues": {
+      "animation_length": 1.7,
+      "particle_effects": {
+        "0.42": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.88": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "1.32": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.tsukumo.c2_cues": {
+      "animation_length": 1.7,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.42": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.88": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "1.32": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.tsukumo.c3_cues": {
+      "animation_length": 1.8,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_5"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "left_hand_glow"
+          }
+        ],
+        "0.45": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.92": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "1.38": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.tsukumo.c4_cues": {
+      "animation_length": 1.8,
+      "particle_effects": {
+        "0.48": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.94": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "1.38": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.tsukumo.c5_cues": {
+      "animation_length": 1.75,
+      "particle_effects": {
+        "0.0": [
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "swing_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.42": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "0.88": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ],
+        "1.32": [
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_1"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_2"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_3"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_4"
+          },
+          {
+            "effect": "held_glow",
+            "locator": "tsukumo_glow_5"
+          }
+        ]
+      }
+    }
+  }
+}

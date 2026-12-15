@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aethelgard:tsukumo_fx",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/particle/susano/square_glow"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.tsukumo_fx"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "fx_hold": "animation.aethelgard.tsukumo.fx_hold",
+        "hold_tp": "animation.aethelgard.tsukumo.hold_tp",
+        "idle_glow": "animation.aethelgard.tsukumo.fx_idle_glow",
+        "pose1_open": "animation.aethelgard.tsukumo.combo1_open",
+        "pose1_loop": "animation.aethelgard.tsukumo.combo1_loop",
+        "pose2": "animation.aethelgard.tsukumo.combo2",
+        "pose3": "animation.aethelgard.tsukumo.combo3",
+        "pose4": "animation.aethelgard.tsukumo.combo4",
+        "pose5": "animation.aethelgard.tsukumo.combo5",
+        "cues1": "animation.aethelgard.tsukumo.c1_cues",
+        "cues2": "animation.aethelgard.tsukumo.c2_cues",
+        "cues3": "animation.aethelgard.tsukumo.c3_cues",
+        "cues4": "animation.aethelgard.tsukumo.c4_cues",
+        "cues5": "animation.aethelgard.tsukumo.c5_cues",
+        "state_ctrl": "controller.animation.aethelgard.tsukumo_fx"
+      },
+      "scripts": {
+        "animate": [
+          "fx_hold",
+          "state_ctrl"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "particle_effects": {
+        "held_glow": "aethelgard:tsukumo_held_glow",
+        "swing_glow": "aethelgard:tsukumo_swing_glow"
+      }
+    }
+  }
+}

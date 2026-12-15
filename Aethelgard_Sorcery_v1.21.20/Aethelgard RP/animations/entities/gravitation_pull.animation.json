@@ -1,0 +1,105 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.gravitation_pull": {
+      "loop": true,
+      "bones": {
+        "gravity_center": {
+          "position": [
+            0,
+            "16 * v.gravity_core_y",
+            0
+          ]
+        },
+        "gravity_core": {
+          "scale": "v.gravity_core_scale",
+          "rotation": [
+            "v.gravity_age * 9",
+            "v.gravity_age * 24",
+            -16
+          ]
+        },
+        "gravity_shell": {
+          "scale": "v.gravity_shell_scale",
+          "rotation": [
+            0,
+            "-v.gravity_age * 15",
+            6
+          ]
+        },
+        "gravity_orbit_tilt": {
+          "rotation": [30, 0, -22]
+        },
+        "gravity_orbit": {
+          "scale": [
+            "v.gravity_core_scale",
+            "v.gravity_core_scale",
+            "v.gravity_core_scale"
+          ],
+          "rotation": [
+            0,
+            "v.gravity_age * 36",
+            0
+          ]
+        },
+        "gravity_dome_anchor": {
+          "position": [
+            0,
+            "16 * v.gravity_dome_y",
+            0
+          ]
+        },
+        "gravity_dome": {
+          "scale": [
+            "v.gravity_dome_scale",
+            "v.gravity_dome_scale * v.gravity_dome_ratio",
+            "v.gravity_dome_scale"
+          ],
+          "rotation": [
+            0,
+            "v.gravity_age * 1.2",
+            0
+          ]
+        },
+        "gravity_ground_anchor": {
+          "position": [
+            0,
+            "16 * v.gravity_ground",
+            0
+          ]
+        },
+        "gravity_ground_ring": {
+          "scale": [
+            "v.gravity_ground_scale",
+            1,
+            "v.gravity_ground_scale"
+          ],
+          "rotation": [
+            0,
+            "-v.gravity_age * 8",
+            0
+          ]
+        },
+        "gravity_lines_anchor": {
+          "position": [
+            0,
+            "16 * math.lerp(v.gravity_base_y + 0.46, v.gravity_core_y, v.gravity_implosion)",
+            0
+          ]
+        },
+        "gravity_lines": {
+          "scale": [
+            "v.gravity_line_scale",
+            "1 + 6 * v.gravity_shrink",
+            "v.gravity_line_scale"
+          ],
+          "rotation": [
+            0,
+            "v.gravity_age * 12",
+            0
+          ]
+        }
+      }
+    }
+  }
+}
