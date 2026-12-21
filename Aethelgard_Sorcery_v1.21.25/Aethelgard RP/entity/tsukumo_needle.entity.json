@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aethelgard:tsukumo_needle",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/susano_tsukumo"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.tsukumo_needle"
+      },
+      "render_controllers": [
+        "controller.render.aethelgard.tsukumo_needle"
+      ],
+      "animations": {
+        "aim": "animation.aethelgard.tsukumo_needle.aim",
+        "flight": "animation.aethelgard.tsukumo_needle.flight",
+        "embed_wobble": "animation.aethelgard.tsukumo_needle.embed_wobble",
+        "embed_pulse": "animation.aethelgard.tsukumo_needle.embed_pulse",
+        "dissolve": "animation.aethelgard.tsukumo_needle.dissolve",
+        "state_ctrl": "controller.animation.aethelgard.tsukumo_needle"
+      },
+      "scripts": {
+        "animate": [
+          "aim",
+          "state_ctrl"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "particle_effects": {
+        "flight_glow": "aethelgard:tsukumo_flight_glow",
+        "embed_glow": "aethelgard:tsukumo_embed_glow",
+        "dissolve_embers": "aethelgard:tsukumo_dissolve"
+      }
+    }
+  }
+}

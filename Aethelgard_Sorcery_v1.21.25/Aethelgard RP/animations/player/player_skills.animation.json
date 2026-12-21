@@ -1,0 +1,325 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.megumin.basic_attack": {
+      "animation_length": 60.0,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.1": [-90, 0, 0],
+            "60.0": [-90, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.megumin.basic_attack_end": {
+      "animation_length": 0.2,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [-90, 0, 0],
+            "0.2": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.explosion.cast": {
+      "animation_length": 6.0,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              -155,
+              0,
+              0
+            ],
+            "5.0": [
+              -155,
+              0,
+              0
+            ],
+            "5.2": [
+              -45,
+              0,
+              0
+            ],
+            "5.8": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.5": [
+              -155,
+              0,
+              0
+            ],
+            "5.0": [
+              -155,
+              0,
+              0
+            ],
+            "5.2": [
+              -45,
+              0,
+              0
+            ],
+            "5.8": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.explosion.cancel": {
+      "loop": false,
+      "animation_length": 0.1,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": [0, 0, 0]
+        },
+        "leftArm": {
+          "rotation": [0, 0, 0]
+        }
+      }
+    },
+    "animation.aethelgard.solar_charge": {
+      "animation_length": 2.5,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              -90
+            ],
+            "2.5": [
+              -90,
+              -15,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              90
+            ],
+            "2.5": [
+              -90,
+              15,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.2": [
+              -25,
+              0,
+              0
+            ],
+            "2.5": [
+              -10,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.solar_fire": {
+      "animation_length": 11.0,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              -15,
+              0
+            ],
+            "11.0": [
+              -90,
+              -15,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              15,
+              0
+            ],
+            "11.0": [
+              -90,
+              15,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              10,
+              0,
+              0
+            ],
+            "11.0": [
+              10,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.solar_end": {
+      "animation_length": 1.0,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              -15,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [
+              -90,
+              15,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "body": {
+          "rotation": {
+            "0.0": [
+              10,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [
+              -10,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.chronos_cast": {
+      "animation_length": 1.45,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4": [-110, 35, 0],
+            "1.05": [-145, 20, -10],
+            "1.2": [-85, -55, 15],
+            "1.45": [0, 0, 0]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.4": [-150, -15, 0],
+            "1.05": [-165, -10, 10],
+            "1.2": [-85, 55, -15],
+            "1.45": [0, 0, 0]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.5": [-22, 0, 0],
+            "1.05": [-26, 0, 0],
+            "1.2": [6, 0, 0],
+            "1.45": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.aethelgard.chronos_snap": {
+      "animation_length": 0.45,
+      "blend_weight": "!q.is_first_person",
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.12": [-105, -15, 0],
+            "0.22": [-75, 25, 15],
+            "0.45": [0, 0, 0]
+          }
+        }
+      }
+    }
+  }
+}

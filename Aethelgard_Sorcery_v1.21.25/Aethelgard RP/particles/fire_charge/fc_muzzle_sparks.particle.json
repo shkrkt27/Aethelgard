@@ -1,0 +1,66 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:fire_charge_muzzle_sparks",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/fire_charge/fc_spark"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.fc_dx = v.fc_dx ?? 0; v.fc_dy = v.fc_dy ?? 0; v.fc_dz = v.fc_dz ?? 1; v.fc_count = v.fc_count ?? 8; v.fc_scale = v.fc_scale ?? 1.0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": "v.fc_count"
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "v.fc_dx * 0.65 + math.random(-0.46, 0.46)",
+          "v.fc_dy * 0.65 + math.random(-0.46, 0.46)",
+          "v.fc_dz * 0.65 + math.random(-0.46, 0.46)"
+        ]
+      },
+      "minecraft:particle_initial_speed": "math.random(1.8, 3.8)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.10, 0.16)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [0, -2.5, 0],
+        "linear_drag_coefficient": 7.5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(0.24 + variable.particle_random_1 * 0.14) * v.fc_scale * (1.0 - 0.45 * (variable.particle_age / variable.particle_lifetime))",
+          "(0.058 + variable.particle_random_2 * 0.025) * v.fc_scale * (1.0 - 0.60 * (variable.particle_age / variable.particle_lifetime))"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "direction": {
+          "mode": "derive_from_velocity",
+          "min_speed_threshold": 0.01
+        },
+        "uv": {
+          "texture_width": 96,
+          "texture_height": 32,
+          "uv": [0, 0],
+          "uv_size": [96, 32]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_age / variable.particle_lifetime",
+          "gradient": {
+            "0.0": "#FFFFFBE0",
+            "0.35": "#FFFFC04A",
+            "0.75": "#E0FF5C18",
+            "1.0": "#00B82208"
+          }
+        }
+      }
+    }
+  }
+}

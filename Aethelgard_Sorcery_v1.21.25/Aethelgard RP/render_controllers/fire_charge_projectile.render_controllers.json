@@ -1,0 +1,76 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.aethelgard.fire_charge_core": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.core"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.fc_core_frames": [
+            "Texture.core_0",
+            "Texture.core_1",
+            "Texture.core_2",
+            "Texture.core_3",
+            "Texture.core_4",
+            "Texture.core_5",
+            "Texture.core_6",
+            "Texture.core_7"
+          ]
+        }
+      },
+      "textures": [
+        "Array.fc_core_frames[v.fc_frame]"
+      ],
+      "part_visibility": [
+        {
+          "core": true
+        },
+        {
+          "fin_*": false
+        }
+      ],
+      "ignore_lighting": true,
+      "light_color_multiplier": 1.15,
+      "rebuild_animation_matrices": true
+    },
+    "controller.render.aethelgard.fire_charge_fins": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.fins"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.fc_fin_frames": [
+            "Texture.fin_0",
+            "Texture.fin_1",
+            "Texture.fin_2",
+            "Texture.fin_3",
+            "Texture.fin_4",
+            "Texture.fin_5",
+            "Texture.fin_6",
+            "Texture.fin_7"
+          ]
+        }
+      },
+      "textures": [
+        "Array.fc_fin_frames[v.fc_frame]"
+      ],
+      "part_visibility": [
+        {
+          "core": false
+        },
+        {
+          "fin_*": true
+        }
+      ],
+      "ignore_lighting": true,
+      "rebuild_animation_matrices": true
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aethelgard.susano_combo_fx",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 8,
+        "visible_bounds_height": 8,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "firstview",
+          "pivot": [
+            0,
+            2,
+            0
+          ],
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "locators": {
+            "fire_arc_4": {
+              "offset": [
+                -1.84592,
+                18.02115,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -50
+              ]
+            },
+            "fire_arc_5": {
+              "offset": [
+                -1.84592,
+                18.02115,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -105
+              ]
+            }
+          }
+        },
+        {
+          "name": "root",
+          "parent": "firstview",
+          "pivot": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "name": "waist",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "body",
+          "parent": "waist",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "body",
+          "pivot": [
+            0,
+            24,
+            0
+          ]
+        },
+        {
+          "name": "leftArm",
+          "parent": "body",
+          "pivot": [
+            5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightArm",
+          "parent": "body",
+          "pivot": [
+            -5,
+            22,
+            0
+          ]
+        },
+        {
+          "name": "rightItem",
+          "parent": "rightArm",
+          "pivot": [
+            -6,
+            15,
+            1
+          ]
+        },
+        {
+          "name": "blade_trail",
+          "parent": "rightItem",
+          "pivot": [
+            -6,
+            15,
+            9
+          ],
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "locators": {
+            "trail_1": [
+              -6,
+              37,
+              9
+            ],
+            "trail_2": [
+              -6,
+              41,
+              9
+            ],
+            "trail_3": [
+              -6,
+              45,
+              9
+            ],
+            "trail_4": [
+              -6,
+              49,
+              9
+            ],
+            "trail_5": [
+              -6,
+              53,
+              9
+            ],
+            "trail_6": [
+              -6,
+              57,
+              9
+            ],
+            "trail_7": [
+              -6,
+              61,
+              9
+            ],
+            "trail_8": [
+              -6,
+              65,
+              9
+            ],
+            "trail_9": [
+              -6,
+              69,
+              9
+            ],
+            "ember_glow_1": [
+              -6,
+              30,
+              9
+            ],
+            "ember_glow_2": [
+              -6,
+              35,
+              9
+            ],
+            "ember_glow_3": [
+              -6,
+              40,
+              9
+            ],
+            "ember_glow_4": [
+              -6,
+              45,
+              9
+            ],
+            "ember_glow_5": [
+              -6,
+              50,
+              9
+            ],
+            "ember_glow_6": [
+              -6,
+              55,
+              9
+            ],
+            "ember_glow_7": [
+              -6,
+              60,
+              9
+            ],
+            "ember_glow_8": [
+              -6,
+              65,
+              9
+            ]
+          }
+        },
+        {
+          "name": "leftLeg",
+          "parent": "root",
+          "pivot": [
+            1.9,
+            12,
+            0
+          ]
+        },
+        {
+          "name": "rightLeg",
+          "parent": "root",
+          "pivot": [
+            -1.9,
+            12,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}
