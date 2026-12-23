@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:emitter_initialization": {
-        "creation_expression": "v.solar_dir_x = v.solar_dir_x ?? 0; v.solar_dir_y = v.solar_dir_y ?? 0; v.solar_dir_z = v.solar_dir_z ?? 1; v.solar_half_length = v.solar_half_length ?? 3; v.solar_half_width = v.solar_half_width ?? 0.57; v.solar_row = v.solar_row ?? 1; v.solar_phase = v.solar_phase ?? 0; v.solar_alpha = v.solar_alpha ?? 0.9;"
+        "creation_expression": "v.solar_dir_x = v.solar_dir_x ?? 0; v.solar_dir_y = v.solar_dir_y ?? 0; v.solar_dir_z = v.solar_dir_z ?? 1; v.solar_half_length = v.solar_half_length ?? 3; v.solar_half_width = v.solar_half_width ?? 1.95; v.solar_row = v.solar_row ?? 1; v.solar_phase = v.solar_phase ?? 0; v.solar_alpha = v.solar_alpha ?? 0.9;"
       },
       "minecraft:emitter_rate_instant": { "num_particles": 1 },
       "minecraft:emitter_lifetime_once": { "active_time": 0.05 },

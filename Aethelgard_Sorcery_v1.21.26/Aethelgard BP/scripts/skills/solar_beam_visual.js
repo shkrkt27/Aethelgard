@@ -1,7 +1,7 @@
 import { MolangVariableMap } from "@minecraft/server";
 
 export const SOLAR_BEAM_START = 2;
-export const SOLAR_BEAM_WIDTH_SCALE = 1.6;
+export const SOLAR_BEAM_WIDTH_SCALE = 2.5;
 
 const RIBBON = "aethelgard:solar_beam_ribbon";
 const FLARE = "aethelgard:solar_beam_flare";
@@ -60,14 +60,14 @@ export function renderSolarBeam(dimension, origin, direction, end, elapsed, dura
     // The ribbon segments meet at every joint and end at the native beam's last sample.
     for (let from = SOLAR_BEAM_START; from < end; from += SEGMENT_LENGTH) {
         const to = Math.min(from + SEGMENT_LENGTH, end);
-        ribbon(from, to, 65, 1.48, 0.76);
-        ribbon(from, to, 1, 0.57, 0.90);
+        ribbon(from, to, 65, 1.55, 0.80);
+        ribbon(from, to, 1, 0.78, 0.95);
     }
     const front = SOLAR_BEAM_START + (elapsed * PULSE_SPEED) % PULSE_SPACING;
     for (let tip = front; tip < end + PULSE_LENGTH; tip += PULSE_SPACING) {
         const from = Math.max(SOLAR_BEAM_START, tip - PULSE_LENGTH);
         const to = Math.min(end, tip);
-        if (to > from) ribbon(from, to, 129, 1.07, 0.84);
+        if (to > from) ribbon(from, to, 129, 1.22, 0.88);
     }
 
     // Camera-facing glows show the shaft even when the beam points into the camera.

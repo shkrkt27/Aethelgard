@@ -32,7 +32,7 @@ import { createGravitationPull } from "./skills/gravitation_pull.js";
 import { createAbsoluteBoundary } from "./skills/absolute_boundary.js";
 import { GRAVITATION_VISUAL_ID } from "./skills/gravitation_visuals.js";
 import { AMATERASU_PROBE_ID, TARGET_MARK_ENTITY_ID, createTargetSelector } from "./core/target_selector.js";
-import { SOLAR_BEAM_START, SOLAR_BEAM_WIDTH_SCALE, renderSolarBeam } from "./skills/solar_beam_visual.js";
+import { SOLAR_BEAM_START, renderSolarBeam } from "./skills/solar_beam_visual.js";
 
 // ========================================================
 // KONSTANTA GLOBAL & VARIABEL STATIS (OPTIMASI MEMORI)
@@ -40,7 +40,6 @@ import { SOLAR_BEAM_START, SOLAR_BEAM_WIDTH_SCALE, renderSolarBeam } from "./ski
 const TWO_PI = Math.PI * 2;
 const SOLAR_CIRCLE_ID = "aethelgard:solar_circle";
 
-const SOLAR_BEAM_RADIUS = 1.5 * SOLAR_BEAM_WIDTH_SCALE;
 const SOLAR_CHARGE_TICKS = 50; // 2.5s synchronized with animation.aethelgard.solar_charge
 const SOLAR_FIRE_TICKS = 220;  // 11.0s synchronized with animation.aethelgard.solar_fire and the beam audio.
 const SOLAR_TOTAL_TICKS = SOLAR_CHARGE_TICKS + SOLAR_FIRE_TICKS;
@@ -73,14 +72,6 @@ function buildUnitRing(count) {
         sin[i] = Math.sin(a);
     }
     return { count, cos, sin };
-}
-
-const SOLAR_HELIX_COS = new Float64Array(201);
-const SOLAR_HELIX_SIN = new Float64Array(201);
-for (let d = 0; d <= 200; d++) {
-    const a = d * 1.6;
-    SOLAR_HELIX_COS[d] = Math.cos(a);
-    SOLAR_HELIX_SIN[d] = Math.sin(a);
 }
 
 function isEntityValid(ent) {
@@ -466,7 +457,7 @@ world.afterEvents.itemUse.subscribe((event) => {
                         const rnd = Math.random;
                         for (let s = 0; s < 5; s++) {
                             const r = 0.6 + rnd() * 2.2, a = rnd() * TWO_PI, dy = (rnd() - 0.5) * 2.2;
-                            spawnParticleSafe(dim, s === 0 ? "minecraft:basic_flame_particle" : "minecraft:endrod", {
+                            spawnParticleSafe(dim, "minecraft:endrod", {
                                 x: circleLoc.x + Math.cos(a) * r,
                                 y: circleLoc.y + dy,
                                 z: circleLoc.z + Math.sin(a) * r
@@ -492,32 +483,6 @@ world.afterEvents.itemUse.subscribe((event) => {
                     try {
                         renderSolarBeam(dim, origin, vDir, lastSample, fireTick, SOLAR_FIRE_TICKS, spawnParticleSafe);
                     } catch { /* A particle variable failure must not interrupt the cast. */ }
-                    const hx = origin.x, hy = origin.y, hz = origin.z;
-                    const vx = vDir.x, vy = vDir.y, vz = vDir.z;
-                    const rnd = Math.random;
-                    const flatMag = Math.hypot(vx, vz);
-                    const rightX = flatMag > 0.000001 ? vz / flatMag : 1;
-                    const rightZ = flatMag > 0.000001 ? -vx / flatMag : 0;
-                    const upX = vy * rightZ, upY = vz * rightX - vx * rightZ, upZ = -vy * rightX;
-                    const firePhase = fireTick * 0.35;
-                    const cosF = Math.cos(firePhase), sinF = Math.sin(firePhase);
-
-                    for (let d = SOLAR_BEAM_START; d <= lastSample; d += 1) {
-                        const bx = hx + vx * d, by = hy + vy * d, bz = hz + vz * d;
-                        spawnParticleSafe(dim, "minecraft:basic_flame_particle", { x: bx, y: by, z: bz });
-
-                        const cosD = SOLAR_HELIX_COS[d], sinD = SOLAR_HELIX_SIN[d];
-                        const cosA = cosF * cosD - sinF * sinD;
-                        const sinA = sinF * cosD + cosF * sinD;
-                        const radius = SOLAR_BEAM_RADIUS * (0.7 + rnd() * 0.3);
-                        const ringX = cosA * radius, ringY = sinA * radius;
-                        const ox = rightX * ringX + upX * ringY, oy = upY * ringY, oz = rightZ * ringX + upZ * ringY;
-                        spawnParticleSafe(dim, "minecraft:basic_flame_particle", { x: bx + ox, y: by + oy, z: bz + oz });
-                        spawnParticleSafe(dim, "minecraft:basic_flame_particle", { x: bx - ox, y: by - oy, z: bz - oz });
-
-                        if (rnd() < 0.3) spawnParticleSafe(dim, "minecraft:endrod", { x: bx + (rnd() - 0.5) * 1.2, y: by + (rnd() - 0.5) * 1.2, z: bz + (rnd() - 0.5) * 1.2 });
-                        if (rnd() < 0.2) spawnParticleSafe(dim, "minecraft:blue_flame_particle", { x: bx - ox * 0.8, y: by - oy * 0.8, z: bz - oz * 0.8 });
-                    }
                 }
 
                 if (fireTick > 0 && fireTick % 5 === 0) {
