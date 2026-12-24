@@ -1,0 +1,62 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:gravity_dome_band",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/vfx/gravitation_pull/gravity_dome"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.gravity_dome_size = v.gravity_dome_size ?? 12; v.gravity_dome_delta = v.gravity_dome_delta ?? -1.6; v.gravity_dome_aspect = v.gravity_dome_aspect ?? 1; v.gravity_dome_dx = v.gravity_dome_dx ?? 0; v.gravity_dome_dy = v.gravity_dome_dy ?? 1; v.gravity_dome_dz = v.gravity_dome_dz ?? 0; v.gravity_dome_speed = v.gravity_dome_speed ?? 0; v.gravity_dome_seconds = v.gravity_dome_seconds ?? 0.15; v.gravity_dome_strength = v.gravity_dome_strength ?? 0.84;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {
+        "direction": [
+          "v.gravity_dome_dx",
+          "v.gravity_dome_dy",
+          "v.gravity_dome_dz"
+        ]
+      },
+      "minecraft:particle_initial_speed": "v.gravity_dome_speed",
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "v.gravity_dome_seconds"
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "math.max(0.025, v.gravity_dome_size + v.gravity_dome_delta * math.clamp(v.particle_age / v.particle_lifetime, 0, 1))",
+          "math.max(0.025, v.gravity_dome_size + v.gravity_dome_delta * math.clamp(v.particle_age / v.particle_lifetime, 0, 1))"
+        ],
+        "facing_camera_mode": "emitter_transform_xz",
+        "uv": {
+          "texture_width": 256,
+          "texture_height": 256,
+          "uv": [
+            1,
+            129
+          ],
+          "uv_size": [
+            126,
+            126
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          "v.gravity_dome_strength * (1 - 0.14 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1))"
+        ]
+      }
+    }
+  }
+}

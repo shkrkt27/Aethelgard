@@ -1,0 +1,64 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:fire_charge_ignition",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/fire_charge/fc_flame_strip"
+      }
+    },
+    "components": {
+      "minecraft:emitter_initialization": {
+        "creation_expression": "v.fc_scale = v.fc_scale ?? 1.0;"
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.12
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(0, 360)",
+        "rotation_rate": "math.random(-180, 180)"
+      },
+      "minecraft:particle_motion_dynamic": {},
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.34 * v.fc_scale * (1.0 - 0.65 * (variable.particle_age / variable.particle_lifetime))",
+          "0.34 * v.fc_scale * (1.0 - 0.65 * (variable.particle_age / variable.particle_lifetime))"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 512,
+          "texture_height": 64,
+          "flipbook": {
+            "base_UV": [0, 0],
+            "size_UV": [64, 64],
+            "step_UV": [64, 0],
+            "frames_per_second": 32,
+            "max_frame": 8,
+            "stretch_to_lifetime": true,
+            "loop": false
+          }
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_age / variable.particle_lifetime",
+          "gradient": {
+            "0.0": "#FFFFFBE0",
+            "0.35": "#FFFFA82E",
+            "0.75": "#D0E04210",
+            "1.0": "#008C1404"
+          }
+        }
+      }
+    }
+  }
+}

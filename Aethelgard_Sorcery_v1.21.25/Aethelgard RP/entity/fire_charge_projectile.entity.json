@@ -1,0 +1,69 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aethelgard:fire_charge_projectile",
+      "materials": {
+        "core": "aethelgard_fire_core",
+        "fins": "aethelgard_fire_fins"
+      },
+      "textures": {
+        "core_0": "textures/entity/fire_charge/fire_core_0",
+        "core_1": "textures/entity/fire_charge/fire_core_1",
+        "core_2": "textures/entity/fire_charge/fire_core_2",
+        "core_3": "textures/entity/fire_charge/fire_core_3",
+        "core_4": "textures/entity/fire_charge/fire_core_4",
+        "core_5": "textures/entity/fire_charge/fire_core_5",
+        "core_6": "textures/entity/fire_charge/fire_core_6",
+        "core_7": "textures/entity/fire_charge/fire_core_7",
+        "fin_0": "textures/entity/fire_charge/fire_fin_0",
+        "fin_1": "textures/entity/fire_charge/fire_fin_1",
+        "fin_2": "textures/entity/fire_charge/fire_fin_2",
+        "fin_3": "textures/entity/fire_charge/fire_fin_3",
+        "fin_4": "textures/entity/fire_charge/fire_fin_4",
+        "fin_5": "textures/entity/fire_charge/fire_fin_5",
+        "fin_6": "textures/entity/fire_charge/fire_fin_6",
+        "fin_7": "textures/entity/fire_charge/fire_fin_7"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.fire_charge_projectile"
+      },
+      "animations": {
+        "aim": "animation.aethelgard.fire_charge_projectile.aim",
+        "flight": "animation.aethelgard.fire_charge_projectile.flight",
+        "tail_low": "animation.aethelgard.fire_charge_projectile.tail_low",
+        "tail_balanced": "animation.aethelgard.fire_charge_projectile.tail_balanced",
+        "tail_rich": "animation.aethelgard.fire_charge_projectile.tail_rich"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.fc_scale = q.property('aethelgard:fc_scale') > 0 ? q.property('aethelgard:fc_scale') : 0.4;",
+          "v.fc_density = q.property('aethelgard:fc_density');",
+          "v.fc_birth = math.min(1.0, 0.52 + 0.48 * math.clamp(q.life_time / 0.08, 0, 1));",
+          "v.fc_frame = math.mod(math.floor(q.life_time * 18.0), 8);"
+        ],
+        "animate": [
+          "aim",
+          "flight",
+          {
+            "tail_low": "v.fc_density == 0"
+          },
+          {
+            "tail_balanced": "v.fc_density == 1"
+          },
+          {
+            "tail_rich": "v.fc_density == 2"
+          }
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "particle_effects": {
+        "tail_wisp": "aethelgard:fire_charge_tail_wisp"
+      },
+      "render_controllers": [
+        "controller.render.aethelgard.fire_charge_core",
+        "controller.render.aethelgard.fire_charge_fins"
+      ]
+    }
+  }
+}

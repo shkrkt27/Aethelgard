@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.aethelgard.tsukumo_needle": {
+      "initial_state": "flight",
+      "states": {
+        "flight": {
+          "animations": [
+            "flight"
+          ],
+          "transitions": [
+            {
+              "dissolving": "q.property('aethelgard:dissolving')"
+            },
+            {
+              "embedded": "q.property('aethelgard:embedded')"
+            }
+          ]
+        },
+        "embedded": {
+          "animations": [
+            "embed_wobble",
+            "embed_pulse"
+          ],
+          "transitions": [
+            {
+              "dissolving": "q.property('aethelgard:dissolving')"
+            }
+          ]
+        },
+        "dissolving": {
+          "animations": [
+            "dissolve"
+          ]
+        }
+      }
+    }
+  }
+}
