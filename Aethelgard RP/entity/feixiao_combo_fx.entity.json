@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aethelgard:feixiao_combo_fx",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/particle/susano/square_glow"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.feixiao_combo_fx"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "pose1": "animation.aethelgard.feixiao.attack1",
+        "cues1": "animation.aethelgard.feixiao.attack1_cues",
+        "pose2": "animation.aethelgard.feixiao.attack2",
+        "cues2": "animation.aethelgard.feixiao.attack2_cues",
+        "pose3": "animation.aethelgard.feixiao.attack3",
+        "cues3": "animation.aethelgard.feixiao.attack3_cues",
+        "pose4": "animation.aethelgard.feixiao.attack4",
+        "cues4": "animation.aethelgard.feixiao.attack4_cues",
+        "combo": "controller.animation.aethelgard.feixiao_combo_fx",
+        "hold": "animation.aethelgard.feixiao.fx_hold"
+      },
+      "scripts": {
+        "animate": [
+          "hold",
+          "combo"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "particle_effects": {
+        "wind_trail": "aethelgard:feixiao_wind_trail"
+      }
+    }
+  }
+}

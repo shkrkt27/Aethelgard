@@ -1,0 +1,156 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.feixiao.attack1_cues": {
+      "animation_length": 1.05,
+      "particle_effects": {
+        "0.10": [
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_2"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_5"
+          }
+        ],
+        "0.16": [
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_1"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "right_trail_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.feixiao.attack2_cues": {
+      "animation_length": 1.1,
+      "particle_effects": {
+        "0.10": [
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_2"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_5"
+          }
+        ],
+        "0.16": [
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_1"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.feixiao.attack3_cues": {
+      "animation_length": 1.15,
+      "particle_effects": {
+        "0.11": [
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_2"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_5"
+          }
+        ],
+        "0.18": [
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_1"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_3"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_4"
+          },
+          {
+            "effect": "wind_trail",
+            "locator": "left_trail_5"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.feixiao.attack4_cues": {
+      "animation_length": 1.35,
+      "particle_effects": {
+        "0.18": [
+          {
+            "effect": "wind_trail",
+            "locator": "right_nozzle"
+          }
+        ]
+      }
+    },
+    "animation.aethelgard.feixiao.fx_hold": {
+      "loop": true,
+      "bones": {
+        "firstview": {
+          "rotation": [
+            0,
+            180,
+            0
+          ],
+          "position": [
+            0,
+            -1,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

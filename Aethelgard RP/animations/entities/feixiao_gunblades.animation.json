@@ -1,0 +1,67 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.feixiao_gunblades.first": {
+      "loop": true,
+      "bones": {
+        "right_grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.62
+        },
+        "left_grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.62
+        }
+      }
+    },
+    "animation.aethelgard.feixiao_gunblades.third": {
+      "loop": true,
+      "bones": {
+        "right_grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.85
+        },
+        "left_grip_anchor": {
+          "rotation": [
+            90,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": 0.85
+        }
+      }
+    }
+  }
+}

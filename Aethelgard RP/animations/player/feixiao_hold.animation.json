@@ -1,0 +1,102 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aethelgard.feixiao.hold_fp": {
+      "loop": true,
+      "blend_weight": "q.is_first_person",
+      "override_previous_animation": true,
+      "bones": {
+        "rightArm": {
+          "position": [
+            "18.9 + math.sin(q.life_time * 115) * 0.18",
+            "0.7 + math.sin(q.life_time * 170) * 0.22",
+            "20.8 + math.cos(q.life_time * 115) * 0.14"
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "rightItem": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            "-56.0 + math.sin(q.life_time * 170) * 1.1",
+            "172.0 + math.cos(q.life_time * 115) * 0.9",
+            "-6.0 + math.sin(q.life_time * 130) * 1.0"
+          ]
+        },
+        "leftArm": {
+          "position": [
+            "-18.9 - math.sin(q.life_time * 115) * 0.18",
+            "0.7 + math.sin(q.life_time * 170 + 35) * 0.22",
+            "20.8 + math.cos(q.life_time * 115) * 0.14"
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "leftItem": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            "-56.0 + math.sin(q.life_time * 170 + 35) * 1.1",
+            "188.0 - math.cos(q.life_time * 115) * 0.9",
+            "6.0 - math.sin(q.life_time * 130) * 1.0"
+          ]
+        }
+      }
+    },
+    "animation.aethelgard.feixiao.hold_tp": {
+      "loop": true,
+      "blend_weight": "!q.is_first_person",
+      "override_previous_animation": false,
+      "bones": {
+        "waist": {
+          "rotation": [
+            "2.0 + math.sin(q.life_time * 115) * 0.6",
+            "-6.0",
+            0
+          ]
+        },
+        "rightArm": {
+          "rotation": [
+            "-22.0 + math.sin(q.life_time * 115) * 1.4",
+            "14.0",
+            "14.0 + math.cos(q.life_time * 115) * 0.9"
+          ]
+        },
+        "rightItem": {
+          "rotation": [
+            "14.0 + math.sin(q.life_time * 115) * 0.8",
+            "6.0",
+            "4.0"
+          ]
+        },
+        "leftArm": {
+          "rotation": [
+            "-28.0 + math.sin(q.life_time * 115 + 30) * 1.4",
+            "-14.0",
+            "-14.0 - math.cos(q.life_time * 115) * 0.9"
+          ]
+        },
+        "leftItem": {
+          "rotation": [
+            "16.0 + math.sin(q.life_time * 115 + 30) * 0.8",
+            "-6.0",
+            "-4.0"
+          ]
+        }
+      }
+    }
+  }
+}

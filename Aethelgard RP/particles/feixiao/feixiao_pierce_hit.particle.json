@@ -1,0 +1,60 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "aethelgard:feixiao_pierce_hit",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/fire_charge/fc_spark"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 12
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.20,
+        "direction": "outwards"
+      },
+      "minecraft:particle_initial_speed": "math.random(2.8, 6.2)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "math.random(0.14, 0.26)"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [0, -4.0, 0],
+        "linear_drag_coefficient": 5.5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "(0.30 + variable.particle_random_1 * 0.14) * (1.0 - 0.55 * (variable.particle_age / variable.particle_lifetime))",
+          "(0.06 + variable.particle_random_2 * 0.02) * (1.0 - 0.65 * (variable.particle_age / variable.particle_lifetime))"
+        ],
+        "facing_camera_mode": "lookat_direction",
+        "direction": {
+          "mode": "derive_from_velocity",
+          "min_speed_threshold": 0.01
+        },
+        "uv": {
+          "texture_width": 96,
+          "texture_height": 32,
+          "uv": [0, 0],
+          "uv_size": [96, 32]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "interpolant": "variable.particle_age / variable.particle_lifetime",
+          "gradient": {
+            "0.0": "#FFFFFEF0",
+            "0.30": "#FFFFA832",
+            "0.68": "#D82CF5CB",
+            "1.0": "#000C6B68"
+          }
+        }
+      }
+    }
+  }
+}

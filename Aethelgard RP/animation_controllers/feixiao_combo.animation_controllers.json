@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.aethelgard.feixiao_combo_fx": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "transitions": [
+            { "strike1": "q.property('aethelgard:strike') == 1" },
+            { "strike2": "q.property('aethelgard:strike') == 2" },
+            { "strike3": "q.property('aethelgard:strike') == 3" },
+            { "strike4": "q.property('aethelgard:strike') == 4" }
+          ]
+        },
+        "strike1": {
+          "animations": ["pose1", "cues1"],
+          "transitions": [
+            { "strike2": "q.property('aethelgard:strike') == 2" },
+            { "strike3": "q.property('aethelgard:strike') == 3" },
+            { "strike4": "q.property('aethelgard:strike') == 4" }
+          ]
+        },
+        "strike2": {
+          "animations": ["pose2", "cues2"],
+          "transitions": [
+            { "strike1": "q.property('aethelgard:strike') == 1" },
+            { "strike3": "q.property('aethelgard:strike') == 3" },
+            { "strike4": "q.property('aethelgard:strike') == 4" }
+          ]
+        },
+        "strike3": {
+          "animations": ["pose3", "cues3"],
+          "transitions": [
+            { "strike1": "q.property('aethelgard:strike') == 1" },
+            { "strike2": "q.property('aethelgard:strike') == 2" },
+            { "strike4": "q.property('aethelgard:strike') == 4" }
+          ]
+        },
+        "strike4": {
+          "animations": ["pose4", "cues4"],
+          "transitions": [
+            { "strike1": "q.property('aethelgard:strike') == 1" },
+            { "strike2": "q.property('aethelgard:strike') == 2" },
+            { "strike3": "q.property('aethelgard:strike') == 3" }
+          ]
+        }
+      }
+    }
+  }
+}
