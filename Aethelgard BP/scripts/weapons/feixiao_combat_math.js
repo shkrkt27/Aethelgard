@@ -47,8 +47,7 @@ export const FEIXIAO_COMBO_STAGES = Object.freeze([
         damage: FEIXIAO_MELEE_DAMAGE,
         knockbackHoriz: 0.36,
         knockbackVert: 0.14,
-        swingSound: "aethelgard.susano.swing_open",
-        swingPitch: 1.18,
+        swingSound: "aethelgard.feixiao.combo1",
         shake: "0.08 0.14 positional"
     }),
     Object.freeze({
@@ -67,8 +66,7 @@ export const FEIXIAO_COMBO_STAGES = Object.freeze([
         damage: FEIXIAO_MELEE_DAMAGE,
         knockbackHoriz: 0.36,
         knockbackVert: 0.14,
-        swingSound: "aethelgard.susano.swing_return",
-        swingPitch: 1.24,
+        swingSound: "aethelgard.feixiao.combo2",
         shake: "0.08 0.14 positional"
     }),
     Object.freeze({
@@ -87,8 +85,7 @@ export const FEIXIAO_COMBO_STAGES = Object.freeze([
         damage: FEIXIAO_MELEE_DAMAGE,
         knockbackHoriz: 0.28,
         knockbackVert: 0.44,
-        swingSound: "aethelgard.susano.swing_open",
-        swingPitch: 1.40,
+        swingSound: "aethelgard.feixiao.combo3",
         shake: "0.12 0.18 positional"
     }),
     Object.freeze({
@@ -97,7 +94,7 @@ export const FEIXIAO_COMBO_STAGES = Object.freeze([
         kind: "piercing_shot",
         tpAnim: "animation.aethelgard.feixiao.attack4",
         fpAnim: "animation.aethelgard.feixiao_view.attack4",
-        aimLockTick: 1,
+        shotSound: "aethelgard.feixiao.combo4",
         hitTick: 5,
         open: undefined,
         close: undefined,

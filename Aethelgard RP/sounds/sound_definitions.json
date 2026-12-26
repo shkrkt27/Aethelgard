@@ -1,6 +1,71 @@
 {
   "format_version": "1.14.0",
   "sound_definitions": {
+    "aethelgard.feixiao.combo1": {
+      "category": "player",
+      "min_distance": 5.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/feixiao/combo1",
+          "load_on_low_memory": true,
+          "is3D": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "aethelgard.feixiao.combo2": {
+      "category": "player",
+      "min_distance": 5.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/feixiao/combo2",
+          "load_on_low_memory": true,
+          "is3D": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "aethelgard.feixiao.combo3": {
+      "category": "player",
+      "min_distance": 5.0,
+      "max_distance": 32.0,
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/feixiao/combo3",
+          "load_on_low_memory": true,
+          "is3D": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "aethelgard.feixiao.combo4": {
+      "category": "player",
+      "min_distance": 5.0,
+      "max_distance": 44.0,
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/feixiao/combo4",
+          "load_on_low_memory": true,
+          "is3D": true,
+          "volume": 1.0
+        }
+      ]
+    },
+    "aethelgard.feixiao.dash": {
+      "category": "player",
+      "min_distance": 5.0,
+      "max_distance": 24.0,
+      "sounds": [
+        {
+          "name": "sounds/aethelgard/feixiao/dash",
+          "load_on_low_memory": true,
+          "is3D": true,
+          "volume": 1.0
+        }
+      ]
+    },
     "aethelgard.gravitation_pull.ignition": {
       "category": "player",
       "min_distance": 5.0,

@@ -1,3 +1,4 @@
+import { playSoundAt } from "../core/spell_audio.js";
 import { FEIXIAO_GUNBLADES } from "./feixiao_combat_math.js";
 
 const TAP_WINDOW = 6; // 0.30 s at 20 ticks/s
@@ -39,7 +40,9 @@ function dash(player, left, forward) {
     try {
         dimension.spawnParticle("aethelgard:feixiao_dash_glitch", origin);
     } catch { /* A missing client effect should not prevent movement. */ }
-    return player.tryTeleport(destination, { checkForBlocks: true, keepVelocity: false });
+    if (!player.tryTeleport(destination, { checkForBlocks: true, keepVelocity: false })) return false;
+    playSoundAt(dimension, "aethelgard.feixiao.dash", origin, { maxDistance: 24, fullVolumeDistance: DISTANCE });
+    return true;
 }
 
 export function updateFeixiaoDash(player, mainhand, tick, blocked) {

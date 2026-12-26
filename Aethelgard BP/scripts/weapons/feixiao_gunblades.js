@@ -1,7 +1,7 @@
 import { EntityDamageCause, EquipmentSlot, MolangVariableMap, system, world } from "@minecraft/server";
 import { activeCasting } from "../core/active_casting.js";
 import { applyArmorPiercingHit, applySkillMeleeHit, isSkillMeleeHit } from "../core/melee_damage.js";
-import { playSoundAt, playSoundFor } from "../core/spell_audio.js";
+import { playSoundAt } from "../core/spell_audio.js";
 import { SUSANO_LIGHT } from "../core/susano_light.js";
 import { isProtectedPlayer } from "../core/target_selector.js";
 import { resetFeixiaoDash } from "./feixiao_dash.js";
@@ -204,14 +204,12 @@ function applyMeleeStageImpact(player, stage) {
         candidates = [];
     }
 
-    let hitAny = false;
     for (const target of candidates) {
         if (!isValidCombatTarget(player, target)) continue;
         try {
             if (!isTargetInMeleeArc(origin, yaw, target.location)) continue;
             const dealt = applySkillMeleeHit(player, target, stage.damage);
             if (dealt) {
-                hitAny = true;
                 try {
                     target.applyKnockback(
                         { x: facingX * stage.knockbackHoriz, z: facingZ * stage.knockbackHoriz },
@@ -255,9 +253,6 @@ function applyMeleeStageImpact(player, stage) {
         }
     } catch {}
 
-    if (hitAny) {
-        playSoundAt(dim, "game.player.attack.strong", origin, { maxDistance: 24, pitch: stage.strike === 3 ? 1.25 : 1.08 });
-    }
     if (stage.shake) {
         try { player.runCommand("camerashake add @s " + stage.shake); } catch {}
     }
@@ -461,13 +456,7 @@ function firePiercingFinisherShot(player, stage) {
         } catch {}
     }
 
-    // 5. Layered heavy gunshot audio + heavy recoil camera shake!
-    playSoundAt(dim, "firework.blast", nozzleLoc, { maxDistance: 44, pitch: 0.78 });
-    playSoundAt(dim, "mob.blaze.shoot", nozzleLoc, { maxDistance: 36, pitch: 0.68 });
-    playSoundAt(dim, "aethelgard.explosion_impact_crack", nozzleLoc, { maxDistance: 44, pitch: 1.48 });
-    if (piercedHits.length > 0) {
-        playSoundFor(player, "random.orb", { pitch: 1.45, accent: true });
-    }
+    playSoundAt(dim, stage.shotSound, nozzleLoc, { maxDistance: 44 });
     try { player.runCommand("camerashake add @s " + stage.shakeRot); } catch {}
     try { player.runCommand("camerashake add @s " + stage.shakePos); } catch {}
 }
@@ -521,10 +510,7 @@ function playStrike(player, index) {
     } catch {}
 
     if (stage.swingSound) {
-        playSoundAt(player.dimension, stage.swingSound, player.location, {
-            maxDistance: 32,
-            pitch: stage.swingPitch ?? 1.15
-        });
+        playSoundAt(player.dimension, stage.swingSound, player.location, { maxDistance: 32 });
     }
 }
 
@@ -562,11 +548,6 @@ export function updateFeixiaoCombos() {
                     rig.teleport(player.location, { rotation: { x: 0, y: player.getRotation().y } });
                 } catch {}
             }
-        }
-
-        // Hit 4 chamber-lock mechanical click cue as barrel snaps forward to aim
-        if (stage.aimLockTick !== undefined && elapsed === stage.aimLockTick) {
-            playSoundAt(player.dimension, "random.click", player.location, { maxDistance: 20, pitch: 1.68 });
         }
 
         // Apply hit damage & VFX on exact synchronized animation impact tick!

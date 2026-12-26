@@ -104,3 +104,21 @@ test("failed engine collision check does not consume cooldown", () => {
     doubleTap(4);
     assert.equal(player.location.z, 3);
 });
+
+test("dash plays once at the departure point only after a successful teleport", () => {
+    const { player, doubleTap } = fixture();
+    const sounds = [];
+    player.dimension.getPlayers = () => [player];
+    player.playSound = (id, options) => sounds.push({ id, at: options.location, after: player.location });
+    const teleport = player.tryTeleport;
+    player.tryTeleport = () => false;
+    doubleTap(0);
+    assert.deepEqual(sounds, []);
+    player.tryTeleport = teleport;
+    doubleTap(4);
+    assert.deepEqual(sounds, [{
+        id: "aethelgard.feixiao.dash",
+        at: { x: 1, y: 64, z: -2 },
+        after: { x: 1, y: 64, z: 3 }
+    }]);
+});
