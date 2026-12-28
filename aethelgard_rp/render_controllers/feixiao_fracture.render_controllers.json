@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.aethelgard.feixiao_fracture": {
+      "geometry": "Geometry.fracture",
+      "textures": ["Texture.fracture"],
+      "materials": [
+        {"*": "Material.default"}
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

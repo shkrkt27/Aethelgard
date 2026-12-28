@@ -1,0 +1,106 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.aethelgard.tsukumo_fx": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": ["hold_tp", "idle_glow"],
+          "transitions": [
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c1_open_a": {
+          "animations": ["pose1_open", "cues1"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c1_open_b": {
+          "animations": ["pose1_open", "cues1"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c1_loop": {
+          "animations": ["pose1_loop", "cues1"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"}
+          ]
+        },
+        "c2": {
+          "animations": ["pose2", "cues2"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c3": {
+          "animations": ["pose3", "cues3"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c4": {
+          "animations": ["pose4", "cues4"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c5": "v.aether_tsukumo_state == 5"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        },
+        "c5": {
+          "animations": ["pose5", "cues5"],
+          "transitions": [
+            {"idle": "v.aether_tsukumo_state == 0"},
+            {"c1_open_a": "v.aether_tsukumo_state == 1 && !v.aether_tsukumo_parity"},
+            {"c1_open_b": "v.aether_tsukumo_state == 1 && v.aether_tsukumo_parity"},
+            {"c2": "v.aether_tsukumo_state == 2"},
+            {"c3": "v.aether_tsukumo_state == 3"},
+            {"c4": "v.aether_tsukumo_state == 4"},
+            {"c1_loop": "v.aether_tsukumo_state == 6"}
+          ]
+        }
+      }
+    }
+  }
+}

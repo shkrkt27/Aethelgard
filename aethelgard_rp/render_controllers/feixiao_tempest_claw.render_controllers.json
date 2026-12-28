@@ -1,0 +1,13 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.aethelgard.feixiao_tempest_claw": {
+      "geometry": "Geometry.claw",
+      "textures": ["Texture.fracture"],
+      "materials": [
+        {"*": "Material.default"}
+      ],
+      "ignore_lighting": true
+    }
+  }
+}
