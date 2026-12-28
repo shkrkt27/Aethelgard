@@ -1,9 +1,24 @@
 import { enforceSusanoLock, SUSANO_FX, updateSusanoCombos, updateSusanoGrip } from "./skills/susano_sword.js";
 import { enforceSusanoArmorProtection } from "./skills/susano_armor.js";
+import { createWaraxe } from "./weapons/feixiao_waraxe.js";
+import { recoverTempestCamera } from "./weapons/feixiao_effects.js";
+import { createWaraxeEffects } from "./weapons/feixiao_waraxe_fx.js";
+import { createIrontalon } from "./weapons/feixiao_irontalon.js";
+import { createIrontalonEffects } from "./weapons/feixiao_irontalon_fx.js";
+import { createPassingTempest } from "./weapons/feixiao_passing_tempest.js";
+import { createPassingTempestEffects } from "./weapons/feixiao_passing_tempest_fx.js";
+import { createHeavenBinds } from "./weapons/feixiao_heaven_binds.js";
+import { createHeavenBindsEffects } from "./weapons/feixiao_heaven_binds_fx.js";
+import { createTempestControls } from "./weapons/feixiao_controls.js";
 import { updateFeixiaoDash } from "./weapons/feixiao_dash.js";
+import { createSafeguard, hasSafeguard } from "./weapons/feixiao_safeguard.js";
 import {
     cleanFeixiaoOrphans,
     FEIXIAO_FX_ID,
+    FEIXIAO_GUNBLADES,
+    handleFeixiaoComboInput,
+    holdingFeixiaoGunblades,
+    isValidCombatTarget,
     updateFeixiaoCombos,
     updateFeixiaoGrip
 } from "./weapons/feixiao_gunblades.js";
@@ -18,7 +33,7 @@ import {
     updateTsukumo,
     updateTsukumoGrip
 } from "./skills/susano_tsukumo.js";
-import { world, system, MolangVariableMap } from "@minecraft/server";
+import { world, system, MolangVariableMap, EnchantmentTypes, ItemLockMode, ItemStack } from "@minecraft/server";
 import { activeCasting } from "./core/active_casting.js";
 import { CATALYST_ID, enforceCatalyst, SOULBOUND_TAG } from "./core/catalyst.js";
 import { createEchoesOfRuin, ECHO_ENTITY_ID } from "./skills/echoes_of_ruin.js";
@@ -181,6 +196,7 @@ system.runInterval(() => {
     updateSusanoCombos(targetSelector);
     updateTsukumo();
     updateFeixiaoCombos();
+    tempestControls.update(system.currentTick);
 }, 1);
 const amaterasu = createAmaterasu({
     world, manaPool, activeCasting, targetSelector, spawnParticleSafe, MolangVariableMap
@@ -207,14 +223,19 @@ function formatHudValue(label, value) {
     return `§f${label} ${value}`;
 }
 
-function renderPlayerHud(player, currentMana = manaPool.get(player), sneakTicks = playerSneakTime.get(player.id) || 0,
+function renderPlayerHud(player, sneakTicks = playerSneakTime.get(player.id) || 0,
     mainhand = player.getComponent("minecraft:equippable")?.getEquipmentSlot("Mainhand")) {
     const heldType = mainhand?.hasItem() ? mainhand.typeId : undefined;
+    if (heldType === FEIXIAO_GUNBLADES) {
+        const tick = system.currentTick;
+        try { player.onScreenDisplay.setActionBar(tempestControls.hud(player.id, tick)); } catch {}
+        return;
+    }
     if (heldType !== SUSANO_SWORD && heldType !== SUSANO_TSUKUMO && !player.hasTag(SOULBOUND_TAG)) return;
 
     const playerId = player.id;
     const skill = SPELL_WHEEL_SKILLS[playerActiveSkill.get(playerId)] ?? SPELL_WHEEL_SKILLS[0];
-    const fields = [`§b${currentMana}`, `§f[${skill.name}]`];
+    const fields = [`§b${manaPool.get(player)}`, `§f[${skill.name}]`];
     if (heldType === SUSANO_SWORD) {
         const durability = getSusanoDurability(mainhand.getItem());
         if (durability !== undefined) fields.push(formatHudValue("D", durability));
@@ -247,7 +268,30 @@ const spellWheel = createSpellWheel({
     chronosStasis,
     onSkillSelected: player => renderPlayerHud(player)
 });
+const tempestRuntime = {
+    activeCasting,
+    combo: handleFeixiaoComboInput,
+    holding: holdingFeixiaoGunblades,
+    eligible: (player, target) => isValidCombatTarget(player, target) && !chronosStasis.isFrozenEntity(target.id),
+    blocked: id => playerSolarCleanup.has(id) || spellWheel.isInteractionBlocked(id) || chronosStasis.isFrozenEntity(id),
+    hit: applySkillMeleeHit
+};
+const waraxe = createWaraxe({ ...tempestRuntime, effects: createWaraxeEffects(MolangVariableMap) });
+const irontalon = createIrontalon({ ...tempestRuntime, effects: createIrontalonEffects(MolangVariableMap) });
+const tempestControls = createTempestControls(tempestRuntime, waraxe, irontalon,
+    createPassingTempest({ ...tempestRuntime, effects: createPassingTempestEffects(MolangVariableMap) }),
+    createHeavenBinds({ ...tempestRuntime, effects: createHeavenBindsEffects(MolangVariableMap) }, waraxe, irontalon)
+);
+const cancelTempestSkills = tempestControls.cancel;
+const safeguard = createSafeguard({ system, EnchantmentTypes, ItemLockMode, ItemStack });
+world.beforeEvents.entityHurt.subscribe(safeguard.beforeHurt);
+world.afterEvents.entityHurt.subscribe(safeguard.afterHurt);
+
+function syncSafeguard(player) {
+    safeguard.update(player, system.currentTick, absoluteBoundary.isActive(player.id));
+}
 system.run(() => {
+    for (const player of world.getAllPlayers()) recoverTempestCamera(player);
     safeTeleport.cleanOrphans();
     cleanSolarCircleOrphans();
     explosion.cleanOrphans();
@@ -279,9 +323,36 @@ function tryUseChargedTeleport(player) {
 }
 
 system.beforeEvents.startup.subscribe(({ itemComponentRegistry }) => {
+    itemComponentRegistry.registerCustomComponent("aethelgard:tempest_gale", {
+        onUse: ({ source }) => tempestControls.use(source)
+    });
     itemComponentRegistry.registerCustomComponent("aethelgard:astral_teleport", {
         onUse: ({ source }) => tryUseChargedTeleport(source)
     });
+});
+
+// Interacting directly with a mob can consume Use before the item callback.
+world.beforeEvents.playerInteractWithEntity.subscribe(event => {
+    const { itemStack, player, target } = event;
+    if (itemStack?.typeId !== FEIXIAO_GUNBLADES || event.isFirstEvent === false) return;
+    event.cancel = true;
+    tempestControls.use(player, target);
+});
+world.beforeEvents.playerInteractWithBlock.subscribe(event => {
+    if (event.itemStack?.typeId !== FEIXIAO_GUNBLADES || event.isFirstEvent === false) return;
+    tempestControls.use(event.player);
+});
+world.afterEvents.playerSwingStart.subscribe(({ player, heldItemStack, swingSource }) => {
+    if (heldItemStack?.typeId === FEIXIAO_GUNBLADES && ["Attack", "None", "Mine"].includes(swingSource)) {
+        tempestControls.attack(player, system.currentTick);
+    }
+});
+world.afterEvents.playerStartBreakingBlock.subscribe(({ player }) => {
+    if (holdingFeixiaoGunblades(player)) tempestControls.attack(player, system.currentTick);
+});
+world.afterEvents.playerHotbarSelectedSlotChange.subscribe(({ player }) => {
+    cancelTempestSkills(player.id);
+    syncSafeguard(player);
 });
 
 function interceptSwordTeleport(event) {
@@ -544,7 +615,7 @@ world.afterEvents.itemUse.subscribe((event) => {
                             if (hitThisPulse.has(ent.id) || ent.id === playerId || isHelperEntity(ent) || ent.typeId === "minecraft:item" || ent.typeId === "minecraft:xp_orb") continue;
                             hitThisPulse.add(ent.id);
                             try { ent.applyDamage(5, { cause: "magic", damagingEntity: source }); } catch (e) {}
-                            try { ent.applyKnockback(vDir.x, vDir.z, 2.0, 0.2); } catch (kErr) {}
+                            try { if (!hasSafeguard(ent)) ent.applyKnockback(vDir.x, vDir.z, 2.0, 0.2); } catch (kErr) {}
                             try { ent.setOnFire(5); } catch (e) {}
                         }
                     }
@@ -617,15 +688,17 @@ system.runInterval(() => {
             try { enforceCatalyst(player); } catch { /* Retry when the inventory is available. */ }
 
             const isInfActive = absoluteBoundary.updatePlayer(player, globalTick);
-            let currentMana = manaPool.get(player);
-
-            if (!isInfActive && !chronosStasis.isActive(playerId) && !activeCasting.has(playerId) && !playerSolarCleanup.has(playerId) && globalTick % 20 === 0 && currentMana < 1000) {
-                currentMana = manaPool.regenerate(player, 3);
+            // Weapon cooldowns are independent of the catalyst's passive regeneration.
+            const castingSpell = activeCasting.has(playerId) && !tempestControls.isActive(playerId);
+            if (globalTick % 20 === 0 && !isInfActive && !chronosStasis.isActive(playerId) &&
+                !castingSpell && !playerSolarCleanup.has(playerId) && manaPool.get(player) < 1000) {
+                manaPool.regenerate(player, 3);
             }
 
             let sneakTicks = playerSneakTime.get(playerId) || 0;
             enforceSusanoLock(player);
             enforceTsukumoLock(player);
+            syncSafeguard(player);
             enforceSusanoArmorProtection(player, globalTick);
             enforceTsukumoInventory(player);
             const equipComp = player.getComponent("equippable");
@@ -674,7 +747,7 @@ system.runInterval(() => {
                 playerSneakTime.delete(playerId);
             }
 
-            renderPlayerHud(player, currentMana, sneakTicks, mainhand);
+            renderPlayerHud(player, sneakTicks, mainhand);
         } catch (e) {}
     }
 }, 1);
@@ -684,6 +757,8 @@ system.runInterval(() => {
 // ========================================================
 world.afterEvents.playerSpawn.subscribe((event) => {
     const player = event.player;
+    cancelTempestSkills(player.id);
+    recoverTempestCamera(player);
     spellWheel.cancel(player.id, player);
 
     safeTeleport.cancel(player.id);
@@ -699,6 +774,8 @@ world.afterEvents.playerSpawn.subscribe((event) => {
     playerSneakTime.delete(player.id);
     
     absoluteBoundary.clearEffects(player);
+    safeguard.forget(player.id);
+    syncSafeguard(player);
     try { player.removeEffect("speed"); } catch (e) {}
     if (!amaterasuRecovered && !chronosRecovered) {
         try { player.runCommand(`inputpermission set @s movement enabled`); } catch (e) {}
@@ -714,6 +791,8 @@ world.afterEvents.playerSpawn.subscribe((event) => {
 // Companions and combat memory belong to the current player lifecycle.
 world.afterEvents.playerLeave.subscribe((event) => {
     const id = event.playerId;
+    safeguard.forget(id);
+    cancelTempestSkills(id);
     spellWheel.cancel(id);
 
 
@@ -738,6 +817,8 @@ world.afterEvents.entityDie.subscribe((event) => {
     gravitationPull.forgetEntity(event.deadEntity.id);
     absoluteBoundary.forgetEntity(event.deadEntity.id);
     if (event.deadEntity.typeId === "minecraft:player") {
+        safeguard.forget(event.deadEntity.id);
+        cancelTempestSkills(event.deadEntity.id);
         spellWheel.cancel(event.deadEntity.id, event.deadEntity);
 
         safeTeleport.cancel(event.deadEntity.id);
@@ -758,6 +839,8 @@ world.afterEvents.entityDie.subscribe((event) => {
     }
 });
 world.afterEvents.playerDimensionChange.subscribe((event) => {
+    cancelTempestSkills(event.player.id);
+    syncSafeguard(event.player);
     spellWheel.cancel(event.player.id, event.player);
 
     playerSneakTime.delete(event.player.id);

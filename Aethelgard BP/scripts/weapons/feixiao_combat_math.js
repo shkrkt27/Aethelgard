@@ -4,15 +4,9 @@
 export const FEIXIAO_GUNBLADES = "aethelgard:feixiao_gunblades";
 export const FEIXIAO_FX_ID = "aethelgard:feixiao_combo_fx";
 
-// Minecraft Bedrock Edition Netherite Sword + Sharpness V exact damage math:
-//   Base Netherite Sword = 9.0 (1 fist + 8 weapon in Bedrock; matches susano_sword.js NETHERITE_HIT = 9)
-//   Bedrock Sharpness V  = 5 * 1.25 = 6.25
-//   Non-Crit Hit         = 9.0 + 6.25 = 15.25
-//   Crit Hit (1.5x base) = (9.0 * 1.5) + 6.25 = 19.75
-export const NETHERITE_SWORD_BASE_DAMAGE = 9;
-export const BEDROCK_SHARPNESS_V_BONUS = 5 * 1.25;
-export const FEIXIAO_MELEE_DAMAGE = NETHERITE_SWORD_BASE_DAMAGE + BEDROCK_SHARPNESS_V_BONUS; // 15.25
-export const FEIXIAO_FINISHER_CRIT_DAMAGE = NETHERITE_SWORD_BASE_DAMAGE * 1.5 + BEDROCK_SHARPNESS_V_BONUS; // 19.75
+// Base HP per hit. Strength scales the three slashes, while the piercing shot is fixed.
+export const FEIXIAO_MELEE_DAMAGE = 15;
+export const FEIXIAO_FINISHER_CRIT_DAMAGE = 20;
 export const BEDROCK_HURT_TIME_TICKS = 10;
 
 export const FEIXIAO_MELEE_RANGE = 4.2;
@@ -24,10 +18,7 @@ export const FEIXIAO_SHOT_MAX_RANGE = 10.0;
 export const FEIXIAO_SHOT_BASE_HIT_RADIUS = 0.68;
 
 // 4-Hit Basic Attack Combo Stages (20 ticks = 1.00s):
-//   Stage 0 (Hit 1): Right gunblade cross-slash -> 15.25 non-crit melee
-//   Stage 1 (Hit 2): Left gunblade cross-slash  -> 15.25 non-crit melee, ends with left arm crossed
-//   Stage 2 (Hit 3): Left rising uppercut from crossed pose -> 15.25 non-crit melee + upward lift
-//   Stage 3 (Hit 4): Left blade tucked pointing down + Right gunblade aimed piercing shot w/ heavy recoil & nozzle fire -> 19.75 crit piercing, 10-block ray
+//   Right slash, left cross-slash, rising uppercut, then a piercing shot.
 // Timing guarantee: every buffered stage-to-stage impact gap is >= 11 ticks (> Bedrock's 10-tick hurt_time i-frame),
 // while remaining inside each animation's 0.24s..0.72s follow-through hold pose for seamless visual continuity.
 export const FEIXIAO_COMBO_STAGES = Object.freeze([
@@ -306,4 +297,16 @@ export function resolveComboClick(comboState, currentTick, stages = FEIXIAO_COMB
         return { action: "buffer", nextIndex: comboState.index + 1 };
     }
     return { action: "ignore" };
+}
+
+// Scripted hits pass a damage value directly rather than using the native
+// weapon attack calculation. Apply the Bedrock Strength steps only once.
+export function tempestDamage(player, base) {
+    const strength = player.getEffect("strength");
+    if (!strength) return base;
+    let damage = base;
+    for (let level = 0; level <= Math.min(1, strength.amplifier); level++) {
+        damage = Math.floor(damage * 1.3 + 1);
+    }
+    return damage;
 }

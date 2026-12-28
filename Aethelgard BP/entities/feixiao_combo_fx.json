@@ -11,7 +11,7 @@
           "type": "int",
           "range": [
             0,
-            4
+            6
           ],
           "default": 0,
           "client_sync": true
@@ -21,6 +21,26 @@
     "component_groups": {
       "aethelgard:remove": {
         "minecraft:instant_despawn": {}
+      },
+      "aethelgard:tempest_claw": {
+        "minecraft:timer": {
+          "looping": false,
+          "time": 2,
+          "time_down_event": {
+            "event": "aethelgard:despawn",
+            "target": "self"
+          }
+        }
+      },
+      "aethelgard:fracture": {
+        "minecraft:timer": {
+          "looping": false,
+          "time": 1.85,
+          "time_down_event": {
+            "event": "aethelgard:despawn",
+            "target": "self"
+          }
+        }
       }
     },
     "components": {
@@ -82,10 +102,24 @@
       }
     },
     "events": {
+      "aethelgard:tempest_claw": {
+        "add": {
+          "component_groups": [
+            "aethelgard:tempest_claw"
+          ]
+        }
+      },
       "aethelgard:despawn": {
         "add": {
           "component_groups": [
             "aethelgard:remove"
+          ]
+        }
+      },
+      "aethelgard:fracture": {
+        "add": {
+          "component_groups": [
+            "aethelgard:fracture"
           ]
         }
       }

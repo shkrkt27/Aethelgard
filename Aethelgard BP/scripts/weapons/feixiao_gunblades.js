@@ -5,6 +5,7 @@ import { playSoundAt } from "../core/spell_audio.js";
 import { SUSANO_LIGHT } from "../core/susano_light.js";
 import { isProtectedPlayer } from "../core/target_selector.js";
 import { resetFeixiaoDash } from "./feixiao_dash.js";
+import { hasSafeguard } from "./feixiao_safeguard.js";
 import {
     computeCameraBasis,
     computeRightNozzlePosition,
@@ -19,7 +20,8 @@ import {
     intersectPiercingRayWithEntity,
     isTargetInMeleeArc,
     normalizeVec3,
-    resolveComboClick
+    resolveComboClick,
+    tempestDamage
 } from "./feixiao_combat_math.js";
 
 export { FEIXIAO_FX_ID, FEIXIAO_GUNBLADES };
@@ -103,7 +105,7 @@ export function holdingFeixiaoGunblades(player) {
     }
 }
 
-function isValidCombatTarget(attacker, target) {
+export function isValidCombatTarget(attacker, target) {
     if (!isEntityValid(target) || target.id === attacker.id) return false;
     if (EXCLUDED_ENTITY_TYPES.has(target.typeId)) return false;
     try {
@@ -180,7 +182,7 @@ export function updateFeixiaoGrip(player, mainhand) {
 }
 
 // ========================================================
-// HITS 1, 2, 3: MELEE SLASH IMPACT (15.25 NON-CRIT)
+// HITS 1, 2, 3: MELEE SLASH IMPACT
 // ========================================================
 function applyMeleeStageImpact(player, stage) {
     const dim = player.dimension;
@@ -204,14 +206,15 @@ function applyMeleeStageImpact(player, stage) {
         candidates = [];
     }
 
+    const damage = tempestDamage(player, stage.damage);
     for (const target of candidates) {
         if (!isValidCombatTarget(player, target)) continue;
         try {
             if (!isTargetInMeleeArc(origin, yaw, target.location)) continue;
-            const dealt = applySkillMeleeHit(player, target, stage.damage);
+            const dealt = applySkillMeleeHit(player, target, damage);
             if (dealt) {
                 try {
-                    target.applyKnockback(
+                    if (!hasSafeguard(target)) target.applyKnockback(
                         { x: facingX * stage.knockbackHoriz, z: facingZ * stage.knockbackHoriz },
                         stage.knockbackVert
                     );
@@ -259,7 +262,7 @@ function applyMeleeStageImpact(player, stage) {
 }
 
 // ========================================================
-// HIT 4 FINISHER: 10-BLOCK ARMOR-PIERCING CRIT SHOT (19.75) + NOZZLE FIRE + HEAVY RECOIL
+// HIT 4 FINISHER: 10-BLOCK ARMOR-PIERCING CRIT SHOT + NOZZLE FIRE + HEAVY RECOIL
 // ========================================================
 function isTransparentLightBlock(block) {
     return !!block && (block.typeId === SUSANO_LIGHT || block.typeId.startsWith("minecraft:light_block"));
@@ -448,7 +451,7 @@ function firePiercingFinisherShot(player, stage) {
     for (const { target, hitPoint } of piercedHits) {
         try {
             if (applyArmorPiercingHit(player, target, stage.damage)) {
-                try { target.applyKnockback({ x: kbX, z: kbZ }, stage.knockbackVert); } catch {}
+                try { if (!hasSafeguard(target)) target.applyKnockback({ x: kbX, z: kbZ }, stage.knockbackVert); } catch {}
                 const fxLoc = hitPoint ?? { x: target.location.x, y: target.location.y + 1.0, z: target.location.z };
                 spawnParticleSafe(dim, "aethelgard:feixiao_pierce_hit", fxLoc);
                 spawnParticleSafe(dim, "minecraft:critical_hit_emitter", fxLoc);
@@ -514,7 +517,7 @@ function playStrike(player, index) {
     }
 }
 
-function handleAttackInput(player) {
+export function handleFeixiaoComboInput(player) {
     if (!isEntityValid(player) || activeCasting.has(player.id) || !holdingFeixiaoGunblades(player)) return;
     const combo = combos.get(player.id);
     const decision = resolveComboClick(combo, system.currentTick, FEIXIAO_COMBO_STAGES);
@@ -582,18 +585,6 @@ world.beforeEvents.entityHurt.subscribe((event) => {
         holdingFeixiaoGunblades(attacker) &&
         !isSkillMeleeHit(attacker, event.hurtEntity)) {
         event.cancel = true;
-    }
-});
-
-world.afterEvents.playerSwingStart.subscribe(({ player, heldItemStack, swingSource }) => {
-    if (heldItemStack?.typeId === FEIXIAO_GUNBLADES && ["Attack", "None", "Mine"].includes(swingSource)) {
-        handleAttackInput(player);
-    }
-});
-
-world.afterEvents.playerStartBreakingBlock.subscribe(({ player }) => {
-    if (holdingFeixiaoGunblades(player)) {
-        handleAttackInput(player);
     }
 });
 

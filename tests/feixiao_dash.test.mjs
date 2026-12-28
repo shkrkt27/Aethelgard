@@ -72,17 +72,17 @@ test("standing, casting, switching items or releasing crouch breaks a pending ta
     assert.equal(events.length, 0);
 });
 
-test("cooldown is per player and survives hotbar changes until exactly tick 20", () => {
-    const a = fixture(), b = fixture();
-    a.doubleTap(0);
-    resetFeixiaoDash(a.player.id);
-    a.tick(4, "idle", true, null);
-    b.doubleTap(5);
-    a.doubleTap(15);
-    assert.equal(a.events.length, 2);
-    assert.equal(b.events.length, 2);
-    a.doubleTap(20);
-    assert.equal(a.events.length, 4);
+test("dash cooldown lasts exactly 10 ticks per player across hotbar changes", () => {
+    for (const delay of [9, 10]) {
+        const a = fixture(), b = fixture();
+        a.doubleTap(0); // Teleport on the second press at tick 2.
+        resetFeixiaoDash(a.player.id);
+        a.tick(4, "idle", true, null);
+        b.doubleTap(5);
+        assert.equal(b.events.length, 2);
+        a.doubleTap(delay);
+        assert.equal(a.events.length, delay === 10 ? 4 : 2);
+    }
 });
 
 test("a wall cancels movement without spending cooldown", () => {

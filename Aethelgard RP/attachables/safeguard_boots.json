@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aethelgard:safeguard_boots",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/particle/susano/square_glow"
+      },
+      "geometry": {
+        "default": "geometry.aethelgard.safeguard"
+      },
+      "render_controllers": [
+        {
+          "controller.render.default": "0.0"
+        }
+      ]
+    }
+  }
+}

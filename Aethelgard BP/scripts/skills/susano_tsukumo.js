@@ -6,6 +6,7 @@ import { SUSANO_LIGHT } from "../core/susano_light.js";
 import { isProtectedPlayer } from "../core/target_selector.js";
 import { playSoundAt, playSoundFor } from "../core/spell_audio.js";
 import { applyTsukumoProjectileDamage, countSusanoArmorPieces, getSusanoArmorMitigation, hasSusanoArmor } from "./susano_armor.js";
+import { hasSafeguard, SAFEGUARD_ARMOR } from "../weapons/feixiao_safeguard.js";
 
 export { SUSANO_TSUKUMO };
 export const TSUKUMO_NEEDLE_ID = "aethelgard:tsukumo_needle";
@@ -198,6 +199,7 @@ let activeNeedleDamage;
 // Estimate defenses for a hit that Bedrock cannot resolve as a native projectile.
 const ARMOR_EQUIP_SLOTS = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet].filter(Boolean);
 const ARMOR_DEFENSE_POINTS = Object.freeze({
+    ...Object.fromEntries(SAFEGUARD_ARMOR.map(piece => [piece.typeId, piece.defense])),
     "minecraft:leather_helmet": 1, "minecraft:leather_chestplate": 3, "minecraft:leather_leggings": 2, "minecraft:leather_boots": 1,
     "minecraft:golden_helmet": 2, "minecraft:golden_chestplate": 5, "minecraft:golden_leggings": 3, "minecraft:golden_boots": 1,
     "minecraft:chainmail_helmet": 2, "minecraft:chainmail_chestplate": 5, "minecraft:chainmail_leggings": 4, "minecraft:chainmail_boots": 1,
@@ -1159,7 +1161,7 @@ function applyRemainingHealthDamage(target, health, amount, flightDir) {
         if (remainingHealth <= 0) target.kill();
         else {
             const flat = Math.hypot(flightDir.x, flightDir.z);
-            if (flat > 0.001) {
+            if (flat > 0.001 && !hasSafeguard(target)) {
                 target.applyKnockback({ x: flightDir.x / flat * 0.16, z: flightDir.z / flat * 0.16 }, 0.05);
             }
         }

@@ -231,6 +231,7 @@ export function createAbsoluteBoundary({
         for (const spec of BOUNDARY_EFFECTS) {
             try {
                 const existing = player.getEffect(spec.id);
+                if (spec.id === "resistance" && existing?.amplifier > spec.amplifier) continue;
                 const needsApply = !existing || existing.amplifier < spec.amplifier ||
                     (existing.duration >= 0 && existing.duration < 1000000);
                 if (needsApply) {
@@ -245,7 +246,10 @@ export function createAbsoluteBoundary({
 
     function clearEffects(player) {
         for (const spec of BOUNDARY_EFFECTS) {
-            try { player.removeEffect(spec.id); } catch {}
+            try {
+                if (spec.id === "resistance" && player.getEffect(spec.id)?.amplifier > spec.amplifier) continue;
+                player.removeEffect(spec.id);
+            } catch {}
         }
     }
 

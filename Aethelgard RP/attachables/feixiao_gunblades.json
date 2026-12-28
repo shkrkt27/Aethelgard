@@ -7,25 +7,40 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/feixiao_gunblades"
+        "default": "textures/entity/feixiao_gunblades",
+        "axe": "textures/entity/feixiao_greataxe"
       },
       "geometry": {
-        "default": "geometry.aethelgard.feixiao_gunblades"
+        "default": "geometry.aethelgard.feixiao_gunblades",
+        "axe": "geometry.aethelgard.feixiao_greataxe"
       },
       "render_controllers": [
-        "controller.render.aethelgard.feixiao_gunblades"
+        {
+          "controller.render.aethelgard.feixiao_gunblades": "!(q.cooldown_time_remaining('aethelgard_axe_form') > 0)"
+        },
+        {
+          "controller.render.aethelgard.feixiao_greataxe": "q.cooldown_time_remaining('aethelgard_axe_form') > 0"
+        }
       ],
       "animations": {
         "first": "animation.aethelgard.feixiao_gunblades.first",
-        "third": "animation.aethelgard.feixiao_gunblades.third"
+        "third": "animation.aethelgard.feixiao_gunblades.third",
+        "axe_first": "animation.aethelgard.feixiao_greataxe.first",
+        "axe_third": "animation.aethelgard.feixiao_greataxe.third"
       },
       "scripts": {
         "animate": [
           {
-            "first": "context.is_first_person"
+            "first": "!(q.cooldown_time_remaining('aethelgard_axe_form') > 0) && context.is_first_person"
           },
           {
-            "third": "!context.is_first_person"
+            "third": "!(q.cooldown_time_remaining('aethelgard_axe_form') > 0) && !context.is_first_person"
+          },
+          {
+            "axe_first": "q.cooldown_time_remaining('aethelgard_axe_form') > 0 && context.is_first_person"
+          },
+          {
+            "axe_third": "q.cooldown_time_remaining('aethelgard_axe_form') > 0 && !context.is_first_person"
           }
         ]
       }

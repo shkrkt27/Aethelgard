@@ -25,6 +25,9 @@
     },
     "aethelgard_tempest_gale_icon": {
       "textures": "textures/items/tempest_gale_icon"
+    },
+    "aethelgard_safeguard_armor": {
+      "textures": "textures/items/safeguard_armor"
     }
   }
 }

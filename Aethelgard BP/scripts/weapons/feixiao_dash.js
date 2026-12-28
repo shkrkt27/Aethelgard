@@ -2,7 +2,7 @@ import { playSoundAt } from "../core/spell_audio.js";
 import { FEIXIAO_GUNBLADES } from "./feixiao_combat_math.js";
 
 const TAP_WINDOW = 6; // 0.30 s at 20 ticks/s
-const COOLDOWN = 20;
+const COOLDOWN = 10; // 0.5 s at 20 ticks/s
 const DISTANCE = 5;
 const states = new Map();
 

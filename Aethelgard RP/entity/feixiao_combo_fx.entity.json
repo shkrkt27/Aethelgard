@@ -7,13 +7,24 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/particle/susano/square_glow"
+        "default": "textures/particle/susano/square_glow",
+        "fracture": "textures/entity/feixiao_greataxe"
       },
       "geometry": {
-        "default": "geometry.aethelgard.feixiao_combo_fx"
+        "default": "geometry.aethelgard.feixiao_combo_fx",
+        "fracture": "geometry.aethelgard.feixiao_fracture",
+        "claw": "geometry.aethelgard.feixiao_tempest_claw"
       },
       "render_controllers": [
-        "controller.render.default"
+        {
+          "controller.render.default": "q.property('aethelgard:strike') < 5"
+        },
+        {
+          "controller.render.aethelgard.feixiao_fracture": "q.property('aethelgard:strike') == 5"
+        },
+        {
+          "controller.render.aethelgard.feixiao_tempest_claw": "q.property('aethelgard:strike') == 6"
+        }
       ],
       "animations": {
         "pose1": "animation.aethelgard.feixiao.attack1",
@@ -25,12 +36,24 @@
         "pose4": "animation.aethelgard.feixiao.attack4",
         "cues4": "animation.aethelgard.feixiao.attack4_cues",
         "combo": "controller.animation.aethelgard.feixiao_combo_fx",
-        "hold": "animation.aethelgard.feixiao.fx_hold"
+        "hold": "animation.aethelgard.feixiao.fx_hold",
+        "fracture": "animation.aethelgard.feixiao.fracture",
+        "claw": "animation.aethelgard.feixiao.tempest_claw"
       },
       "scripts": {
         "animate": [
-          "hold",
-          "combo"
+          {
+            "hold": "q.property('aethelgard:strike') < 5"
+          },
+          {
+            "combo": "q.property('aethelgard:strike') < 5"
+          },
+          {
+            "fracture": "q.property('aethelgard:strike') == 5"
+          },
+          {
+            "claw": "q.property('aethelgard:strike') == 6"
+          }
         ],
         "should_update_bones_and_effects_offscreen": "1.0"
       },
