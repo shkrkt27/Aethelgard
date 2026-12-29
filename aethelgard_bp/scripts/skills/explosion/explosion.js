@@ -1,4 +1,4 @@
-import { system, world } from "@minecraft/server";
+import { EntityDamageCause, system, world } from "@minecraft/server";
 import { activeCasting } from "../../core/active_casting.js";
 import { SPELL_COST } from "../../core/mana.js";
 import { notifyInsufficientMana, notifySkill, SKILL_NAMES } from "../../core/skill_notifications.js";
@@ -7,7 +7,9 @@ import { showExplosionImpact } from "./explosion_impact.js";
 import { createExplosionRitual } from "./explosion_ritual.js";
 
 const RANGE = 300;
-const RADIUS = 30;
+const RADIUS = 9.5; // Matches the ~18-19 block diameter blast crater produced by center + side blasts.
+const CHUNK_RADIUS = 16;
+const BLAST_GUARD_RADIUS = 24;
 const EXPLOSION_DAMAGE = 150;
 const DAMAGE = EXPLOSION_DAMAGE;
 const DETONATION_TICK = 100;
@@ -21,6 +23,9 @@ const SIDE_BLASTS = [
     [0, 3],
     [0, -3]
 ];
+const BLAST_DAMAGE_CAUSES = new Set(
+    [EntityDamageCause.blockExplosion, EntityDamageCause.entityExplosion, EntityDamageCause.lightning].filter(Boolean)
+);
 const CHANTS = [
     ["Darkness blacker than black and darker than dark...", "Awaken and bring forth ruin!"],
     ["Crimson-black blaze, king of myriad worlds...", "Burn everything to ashes!"],
@@ -52,7 +57,56 @@ function playPose(player, pose) {
 export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, isHelperEntity, buildUnitRing }) {
     const ritual = createExplosionRitual({ buildUnitRing, spawnParticleSafe });
     const casts = new Map();
+    const recentBlasts = [];
+    let activeBlast = null;
     let areaSequence = 0;
+
+    function isOutsideCraterInBlastZone(loc, ground) {
+        const dist = Math.hypot(loc.x - ground.x, loc.y - ground.y, loc.z - ground.z);
+        return dist > RADIUS && dist <= BLAST_GUARD_RADIUS;
+    }
+
+    // Prevent vanilla createExplosion / lightning fallout from damaging entities outside the crater radius.
+    world.beforeEvents.entityHurt.subscribe(event => {
+        if (event.cancel) return;
+        const cause = event.damageSource?.cause;
+        if (!BLAST_DAMAGE_CAUSES.has(cause)) return;
+        const victim = event.hurtEntity;
+        if (!victim?.isValid) return;
+        let loc, dimId;
+        try {
+            loc = victim.location;
+            dimId = victim.dimension?.id;
+        } catch {
+            return;
+        }
+        if (!loc || !dimId) return;
+
+        if (activeBlast && activeBlast.dimension.id === dimId && isOutsideCraterInBlastZone(loc, activeBlast.ground)) {
+            event.cancel = true;
+            return;
+        }
+        const now = system.currentTick;
+        for (let i = recentBlasts.length - 1; i >= 0; i--) {
+            const blast = recentBlasts[i];
+            if (now > blast.expiresTick) {
+                recentBlasts.splice(i, 1);
+                continue;
+            }
+            if (blast.dimensionId === dimId && isOutsideCraterInBlastZone(loc, blast.ground)) {
+                event.cancel = true;
+                return;
+            }
+        }
+    });
+
+    function recordBlastWindow(cast) {
+        recentBlasts.push({
+            dimensionId: cast.dimension.id,
+            ground: cast.ground,
+            expiresTick: system.currentTick + 2
+        });
+    }
 
     function releaseArea(identifier) {
         try {
@@ -65,7 +119,11 @@ export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, 
 
     function retainChunks(cast) {
         const { center, dimension, areaId, playerId } = cast;
-        const bounds = { dimension, from: offset(center, -RADIUS, 0, -RADIUS), to: offset(center, RADIUS, 0, RADIUS) };
+        const bounds = {
+            dimension,
+            from: offset(center, -CHUNK_RADIUS, 0, -CHUNK_RADIUS),
+            to: offset(center, CHUNK_RADIUS, 0, CHUNK_RADIUS)
+        };
         try {
             const manager = world.tickingAreaManager;
             if (!manager.hasCapacity(bounds)) return;
@@ -196,20 +254,27 @@ export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, 
     }
 
     function terrainBlast(cast, at) {
+        recordBlastWindow(cast);
+        const previous = activeBlast;
+        activeBlast = cast;
         try {
-            cast.dimension.createExplosion(at, BLAST_POWER, {
-                causesFire: true,
-                breaksBlocks: true,
-                allowUnderwater: false,
-                source: cast.player
-            });
-        } catch {
-            /* Other blast points can still resolve. */
-        }
-        try {
-            cast.dimension.spawnEntity("minecraft:lightning_bolt", at);
-        } catch {
-            /* Keep the terrain blast if lightning is unavailable. */
+            try {
+                cast.dimension.createExplosion(at, BLAST_POWER, {
+                    causesFire: true,
+                    breaksBlocks: true,
+                    allowUnderwater: false,
+                    source: cast.player
+                });
+            } catch {
+                /* Other blast points can still resolve. */
+            }
+            try {
+                cast.dimension.spawnEntity("minecraft:lightning_bolt", at);
+            } catch {
+                /* Keep the terrain blast if lightning is unavailable. */
+            }
+        } finally {
+            activeBlast = previous;
         }
     }
 
@@ -258,15 +323,22 @@ export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, 
         if (tick === 4) {
             for (const [x, z] of SIDE_BLASTS) terrainBlast(cast, offset(cast.center, x, 0, z));
         } else if (tick === 8) {
-            for (const [x, z] of [
-                [8, -8],
-                [-8, 8]
-            ]) {
-                try {
-                    cast.dimension.spawnEntity("minecraft:lightning_bolt", offset(cast.center, x, 0, z));
-                } catch {
-                    /* The blast can still resolve without lightning. */
+            recordBlastWindow(cast);
+            const previous = activeBlast;
+            activeBlast = cast;
+            try {
+                for (const [x, z] of [
+                    [4, -4],
+                    [-4, 4]
+                ]) {
+                    try {
+                        cast.dimension.spawnEntity("minecraft:lightning_bolt", offset(cast.center, x, 0, z));
+                    } catch {
+                        /* The blast can still resolve without lightning. */
+                    }
                 }
+            } finally {
+                activeBlast = previous;
             }
         } else if (tick === 20) {
             try {
@@ -288,6 +360,12 @@ export function createExplosion({ manaPool, spawnParticleSafe, getEntitiesSafe, 
     }
 
     function update() {
+        if (recentBlasts.length) {
+            const now = system.currentTick;
+            for (let i = recentBlasts.length - 1; i >= 0; i--) {
+                if (now > recentBlasts[i].expiresTick) recentBlasts.splice(i, 1);
+            }
+        }
         if (!casts.size) return;
         for (const [id, cast] of casts) {
             const elapsed = system.currentTick - cast.started;

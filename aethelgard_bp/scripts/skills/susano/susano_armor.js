@@ -27,7 +27,6 @@ const SUSANO_ARMOR_SLOTS = Object.freeze([
         enchantments: Object.freeze([
             Object.freeze({ id: "minecraft:protection", level: 4 }),
             Object.freeze({ id: "minecraft:unbreaking", level: 3 }),
-            Object.freeze({ id: "minecraft:mending", level: 1 }),
             Object.freeze({ id: "minecraft:respiration", level: 3 }),
             Object.freeze({ id: "minecraft:aqua_affinity", level: 1 }),
             Object.freeze({ id: "minecraft:thorns", level: 3 })
@@ -40,7 +39,6 @@ const SUSANO_ARMOR_SLOTS = Object.freeze([
         enchantments: Object.freeze([
             Object.freeze({ id: "minecraft:protection", level: 4 }),
             Object.freeze({ id: "minecraft:unbreaking", level: 3 }),
-            Object.freeze({ id: "minecraft:mending", level: 1 }),
             Object.freeze({ id: "minecraft:thorns", level: 3 })
         ])
     }),
@@ -51,7 +49,6 @@ const SUSANO_ARMOR_SLOTS = Object.freeze([
         enchantments: Object.freeze([
             Object.freeze({ id: "minecraft:protection", level: 4 }),
             Object.freeze({ id: "minecraft:unbreaking", level: 3 }),
-            Object.freeze({ id: "minecraft:mending", level: 1 }),
             Object.freeze({ id: "minecraft:swift_sneak", level: 3 }),
             Object.freeze({ id: "minecraft:thorns", level: 3 })
         ])
@@ -63,7 +60,6 @@ const SUSANO_ARMOR_SLOTS = Object.freeze([
         enchantments: Object.freeze([
             Object.freeze({ id: "minecraft:protection", level: 4 }),
             Object.freeze({ id: "minecraft:unbreaking", level: 3 }),
-            Object.freeze({ id: "minecraft:mending", level: 1 }),
             Object.freeze({ id: "minecraft:feather_falling", level: 4 }),
             Object.freeze({ id: "minecraft:depth_strider", level: 3 }),
             Object.freeze({ id: "minecraft:soul_speed", level: 3 }),
@@ -78,28 +74,20 @@ const SUSANO_ARMOR_IDS = new Set(SUSANO_ARMOR_SLOTS.map(entry => entry.typeId));
 const CHAKRA_AURA_PARTICLE = "aethelgard:susano_chakra_aura";
 const ARMOR_SUMMON_PARTICLE = "aethelgard:susano_armor_summon";
 const AURA_INTERVAL_TICKS = 2;
-const KNOCKBACK_RESIST_PER_PIECE = 0.2; // 80% Knockback Resistance for full 4-piece set (2x Netherite)
-const EXTRA_MITIGATION_PER_PIECE = 0.125; // 50% extra damage mitigation for full 4-piece set (simulating 40 Armor Defense + 24 Toughness)
-const TOUGHNESS_THRESHOLD_DAMAGE = 2;
+const KNOCKBACK_RESIST_PER_PIECE = 0.2; // 80% Knockback Resistance for full 4-piece set (2x Netherite's 40%)
+const EXTRA_MITIGATION_PER_PIECE = 0.125; // 50% extra damage mitigation for full 4-piece set (2x Effective HP over Netherite across all armor/Protection damage types)
 
-const TOUGHNESS_CAUSES = new Set(
+// Only natural bypass causes (void/suicide/starve/override) skip the 2x armor mitigation.
+// All physical, projectile, explosion, fire, lava, magma, fall, lightning, magic, sonic boom,
+// freeze, wither, drowning, and environmental hazards receive full 2x Netherite mitigation.
+const BYPASS_MITIGATION_CAUSES = new Set(
     [
-        EntityDamageCause.entityAttack,
-        EntityDamageCause.entityExplosion,
-        EntityDamageCause.blockExplosion,
-        EntityDamageCause.projectile,
-        EntityDamageCause.ramAttack,
-        EntityDamageCause.maceSmash,
-        EntityDamageCause.sonicBoom,
-        EntityDamageCause.lightning,
-        EntityDamageCause.contact,
-        EntityDamageCause.fallingBlock,
-        EntityDamageCause.anvil,
-        EntityDamageCause.fireworks,
-        EntityDamageCause.thorns,
-        EntityDamageCause.stalactite,
-        EntityDamageCause.stalagmite,
-        EntityDamageCause.flyIntoWall
+        EntityDamageCause.void,
+        EntityDamageCause.suicide,
+        EntityDamageCause.selfDestruct,
+        EntityDamageCause.starve,
+        EntityDamageCause.override,
+        EntityDamageCause.none
     ].filter(Boolean)
 );
 
@@ -138,7 +126,9 @@ const KNOCKBACK_CAUSES = new Set(
         EntityDamageCause.ramAttack,
         EntityDamageCause.maceSmash,
         EntityDamageCause.sonicBoom,
-        EntityDamageCause.fireworks
+        EntityDamageCause.fireworks,
+        EntityDamageCause.lightning,
+        EntityDamageCause.charging
     ].filter(Boolean)
 );
 
@@ -152,7 +142,9 @@ const NON_PLAYER_EQUIP_SLOTS = [
 ].filter(Boolean);
 
 const lastPlayerVelocity = new Map();
+const preHurtVelocity = new Map();
 const reappliedToughnessHits = new Set();
+const pendingMitigatedReapply = new Map();
 const pendingArmorWear = new Map();
 let scaledProjectileHit;
 
@@ -179,10 +171,24 @@ export function isSusanoArmorId(typeId) {
 }
 
 function applyDefaultEnchantments(item, enchantments) {
-    if (!enchantments?.length) return false;
     const enchantable = item.getComponent("minecraft:enchantable");
     if (!enchantable) return false;
     let changed = false;
+    try {
+        if (enchantable.getEnchantment("minecraft:mending")) {
+            try {
+                enchantable.removeEnchantment("minecraft:mending");
+                changed = true;
+            } catch {
+                const mendingType = EnchantmentTypes.get("minecraft:mending");
+                if (mendingType) {
+                    enchantable.removeEnchantment(mendingType);
+                    changed = true;
+                }
+            }
+        }
+    } catch {}
+    if (!enchantments?.length) return changed;
     for (const { id, level } of enchantments) {
         try {
             const existing = enchantable.getEnchantment(id);
@@ -225,13 +231,13 @@ export function getSusanoArmorMitigation(player) {
 }
 
 function reduceToughnessDamage(damage, reduction) {
-    return Math.max(1, Math.round(damage * (1 - reduction) * 10) / 10);
+    return Math.max(0.05, Math.round(damage * (1 - reduction) * 100) / 100);
 }
 
 export function applyTsukumoProjectileDamage(target, damage, attacker) {
     const options = { cause: EntityDamageCause.projectile, damagingEntity: attacker };
     const reduction = target.typeId === "minecraft:player" ? getSusanoArmorMitigation(target) : 0;
-    if (!reduction || damage < TOUGHNESS_THRESHOLD_DAMAGE) return target.applyDamage(damage, options);
+    if (!reduction || damage <= 0) return target.applyDamage(damage, options);
 
     // Scale this hit before sending it to Bedrock so the armor listener cannot defer it.
     const previous = scaledProjectileHit;
@@ -402,8 +408,7 @@ export function clearSusanoArmor(player, { fx = false } = {}) {
         spawnArmorFx(player, false);
     }
 
-    lastPlayerVelocity.delete(player.id);
-    pendingArmorWear.delete(player.id);
+    clearPlayerArmorMaps(player.id);
     return removedCount;
 }
 
@@ -525,6 +530,7 @@ export function enforceSusanoArmorProtection(player, tick = 0, scan = undefined)
         }
     } else {
         lastPlayerVelocity.delete(player.id);
+        preHurtVelocity.delete(player.id);
     }
 
     return wornCount;
@@ -666,6 +672,13 @@ function dampenKnockback(player, prevVel, kbResist, sourceLoc) {
 
         const vertForce = dvy > 0.08 ? Math.max(0, Math.min(0.4, 0.5 * prevVel.y + (0.5 - clampedResist) * dvy)) : 0;
         player.applyKnockback({ x: forceX, z: forceZ }, vertForce);
+        if (dvy > 0.08 && clampedResist > 0.5) {
+            try {
+                // Counter the residual vertical lift above (1 - kbResist) * dvy when client accepts player impulses.
+                const extraVertDamp = (clampedResist - 0.5) * dvy;
+                if (extraVertDamp > 0.01) player.applyImpulse({ x: 0, y: -extraVertDamp, z: 0 });
+            } catch {}
+        }
         return true;
     } catch {
         return true;
@@ -702,6 +715,18 @@ world.beforeEvents.entityHurt.subscribe(event => {
     const pieces = countSusanoArmorPieces(player);
     if (pieces <= 0) return;
 
+    if (KNOCKBACK_CAUSES.has(cause)) {
+        try {
+            const vel = player.getVelocity();
+            preHurtVelocity.set(player.id, {
+                x: vel.x,
+                y: vel.y,
+                z: vel.z,
+                tick: system.currentTick || 0
+            });
+        } catch {}
+    }
+
     const scaledProjectile =
         cause === EntityDamageCause.projectile &&
         scaledProjectileHit?.targetId === player.id &&
@@ -711,7 +736,7 @@ world.beforeEvents.entityHurt.subscribe(event => {
         return;
     }
 
-    if (!TOUGHNESS_CAUSES.has(cause) || event.damage < TOUGHNESS_THRESHOLD_DAMAGE) {
+    if (BYPASS_MITIGATION_CAUSES.has(cause)) {
         snapshotArmorWear(player, event.damage, cause);
         return;
     }
@@ -737,9 +762,21 @@ world.beforeEvents.entityHurt.subscribe(event => {
 
     // Fallback if event.damage is read-only: cancel and re-apply mitigated damage next tick with re-entrancy guard.
     event.cancel = true;
+    const nowTick = system.currentTick || 0;
+    const pendingKey = `${player.id}:${cause}`;
+    const existingPending = pendingMitigatedReapply.get(pendingKey);
+    if (existingPending && existingPending.tick >= nowTick && existingPending.damage >= mitigated) {
+        return;
+    }
+    const token = { tick: nowTick + 1, damage: mitigated };
+    pendingMitigatedReapply.set(pendingKey, token);
+
     const projectile = event.damageSource?.damagingProjectile;
     const wasSkillHit = cause === EntityDamageCause.entityAttack && isSkillMeleeHit(attacker, player);
     system.run(() => {
+        if (pendingMitigatedReapply.get(pendingKey) === token) {
+            pendingMitigatedReapply.delete(pendingKey);
+        }
         if (!isEntityValid(player) || (player.getComponent("minecraft:health")?.currentValue ?? 0) <= 0) return;
         reappliedToughnessHits.add(player.id);
         try {
@@ -791,7 +828,13 @@ world.afterEvents.entityHurt.subscribe(event => {
     } catch {}
 
     const kbResist = pieces * KNOCKBACK_RESIST_PER_PIECE;
-    const prevVel = lastPlayerVelocity.get(player.id) ?? { x: 0, y: 0, z: 0 };
+    const nowTick = system.currentTick || 0;
+    const snap = preHurtVelocity.get(player.id);
+    preHurtVelocity.delete(player.id);
+    const prevVel =
+        snap && nowTick - snap.tick <= 2
+            ? { x: snap.x, y: snap.y, z: snap.z }
+            : (lastPlayerVelocity.get(player.id) ?? { x: 0, y: 0, z: 0 });
     if (!dampenKnockback(player, prevVel, kbResist, sourceLoc)) {
         system.run(() => dampenKnockback(player, prevVel, kbResist, sourceLoc));
     }
@@ -829,12 +872,21 @@ if (world.afterEvents.playerInteractWithEntity) {
     });
 }
 
+function clearPlayerArmorMaps(playerId) {
+    lastPlayerVelocity.delete(playerId);
+    preHurtVelocity.delete(playerId);
+    pendingArmorWear.delete(playerId);
+    reappliedToughnessHits.delete(playerId);
+    const prefix = `${playerId}:`;
+    for (const key of pendingMitigatedReapply.keys()) {
+        if (key.startsWith(prefix)) pendingMitigatedReapply.delete(key);
+    }
+}
+
 // 5. Death Cleanup: clear transient combat state and sweep any stray ground drop while keeping equipped armor via keepOnDeath.
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
     if (deadEntity?.typeId !== "minecraft:player") return;
-    lastPlayerVelocity.delete(deadEntity.id);
-    pendingArmorWear.delete(deadEntity.id);
-    reappliedToughnessHits.delete(deadEntity.id);
+    clearPlayerArmorMaps(deadEntity.id);
     let deathDim;
     let deathLoc;
     try {
@@ -858,14 +910,10 @@ world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
 
 // 6. Leave & Respawn Lifecycle: persist Susano'o Armor across death/rejoin and re-verify slot lock on spawn.
 world.afterEvents.playerDimensionChange.subscribe(({ player }) => {
-    lastPlayerVelocity.delete(player.id);
-    pendingArmorWear.delete(player.id);
-    reappliedToughnessHits.delete(player.id);
+    clearPlayerArmorMaps(player.id);
 });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => {
-    lastPlayerVelocity.delete(playerId);
-    reappliedToughnessHits.delete(playerId);
-    pendingArmorWear.delete(playerId);
+    clearPlayerArmorMaps(playerId);
 });
 world.afterEvents.playerSpawn.subscribe(({ player }) => {
     if (!isEntityValid(player)) return;

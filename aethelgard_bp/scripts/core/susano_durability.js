@@ -10,6 +10,7 @@ export function takeSusanoWear(player, cost) {
     const item = slot?.getItem();
     if (item?.typeId !== SUSANO_SWORD || item.getDynamicProperty(SPENT)) return;
     const durability = item.getComponent("minecraft:durability");
+    if (!durability) return false;
     const next = durability.damage + cost;
     const spent = next >= durability.maxDurability;
     // Keep the final swing visible until impact/recovery; the marked sword cannot start another.

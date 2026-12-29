@@ -1,5 +1,6 @@
 import { CHRONOS_DIAL_ID } from "../../core/helper_entities.js";
 import { isEntityValid as valid, removeEntitySafe as removeDialEntity } from "../../core/entity_utils.js";
+import { SPELL_COST } from "../../core/mana.js";
 import { playSoundAt } from "../../core/spell_audio.js";
 
 // Manages Chronos Stasis camera fades, spectral fog, movement lock recovery,
@@ -10,9 +11,9 @@ const MOVEMENT_RECOVERY_KEY = "aethelgard:chronos_movement";
 const FOG_RECOVERY_KEY = "aethelgard:chronos_fog";
 
 export const CHRONOS_TIMELINE = Object.freeze({
-    manaCost: 450,
+    manaCost: SPELL_COST.chronosStasis,
     castSnapTicks: 24, // 1.20s cast wind-up synced to chronos_cast_sfx drop
-    stasisDurationTicks: 6000, // Five minutes at 20 ticks per second
+    stasisDurationTicks: 1200, // One minute at 20 ticks per second
     collapseLeadTicks: 8, // 0.40s rewind lead-in synced to chronos_shatter_sfx
     castSoundId: "aethelgard.chronos_cast_sfx",
     tickSoundId: "aethelgard.chronos_tick_sfx",

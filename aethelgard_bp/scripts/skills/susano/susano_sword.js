@@ -4,18 +4,71 @@ import { CATALYST_ID } from "../../core/catalyst.js";
 import { SPELL_COST } from "../../core/mana.js";
 import { notifyInsufficientMana, notifySkill, SKILL_NAMES } from "../../core/skill_notifications.js";
 import { playSoundAt, playSoundFor } from "../../core/spell_audio.js";
-import { EntityDamageCause, EquipmentSlot, ItemLockMode, ItemStack, system, world } from "@minecraft/server";
+import {
+    EnchantmentTypes,
+    EntityDamageCause,
+    EquipmentSlot,
+    ItemLockMode,
+    ItemStack,
+    system,
+    world
+} from "@minecraft/server";
 import { applySkillMeleeHit, isSkillMeleeHit } from "../../core/melee_damage.js";
 import { removeSpentSusano, SUSANO_SWORD as SWORD, takeSusanoWear } from "../../core/susano_durability.js";
 import { clearSusanoArmor, equipSusanoArmorSet, hasSusanoArmor } from "./susano_armor.js";
 import { clearTsukumo, grantTsukumo, hasTsukumoOrReserve } from "./susano_tsukumo.js";
+import { hasSafeguard } from "../../weapons/feixiao/feixiao_safeguard.js";
 
 export const SUSANOO_COST = SPELL_COST.susano;
+const SUSANO_SWORD_ENCHANTMENTS = Object.freeze([
+    Object.freeze({ id: "minecraft:sharpness", level: 5 }),
+    Object.freeze({ id: "minecraft:looting", level: 3 }),
+    Object.freeze({ id: "minecraft:unbreaking", level: 3 }),
+    Object.freeze({ id: "minecraft:fire_aspect", level: 2 }),
+    Object.freeze({ id: "minecraft:knockback", level: 2 })
+]);
 const combos = new Map();
 const idleGrips = new Set();
 const POSE_CONTROLLER = "controller.animation.aethelgard.susano_attack";
 const FIRST_PERSON_POSE_CONTROLLER = "controller.animation.aethelgard.susano_first_person";
 const UNEQUIPPED = "!q.is_item_name_any('slot.weapon.mainhand', 0, 'aethelgard:susano_sword')";
+
+function applySusanoSwordEnchantments(item) {
+    const enchantable = item?.getComponent("minecraft:enchantable");
+    if (!enchantable) return false;
+    let changed = false;
+    for (const { id, level } of SUSANO_SWORD_ENCHANTMENTS) {
+        try {
+            const existing = enchantable.getEnchantment(id);
+            if (existing && existing.level >= level) continue;
+            const type = EnchantmentTypes.get(id);
+            if (type && enchantable.canAddEnchantment({ type, level })) {
+                enchantable.addEnchantment({ type, level });
+                changed = true;
+            }
+        } catch {}
+    }
+    return changed;
+}
+
+function ensureSusanoSwordEnchantments(player) {
+    try {
+        const inventory = player.getComponent("minecraft:inventory")?.container;
+        if (!inventory) return;
+        for (let slot = 0; slot < inventory.size; slot++) {
+            const item = inventory.getItem(slot);
+            if (item?.typeId !== SWORD) continue;
+            const needsLock = item.lockMode !== ItemLockMode.inventory || !item.keepOnDeath;
+            if (needsLock) {
+                item.lockMode = ItemLockMode.inventory;
+                item.keepOnDeath = true;
+            }
+            if (applySusanoSwordEnchantments(item) || needsLock) {
+                inventory.setItem(slot, item);
+            }
+        }
+    } catch {}
+}
 
 export function toggleSusanoSword(player, manaPool) {
     const inventory = player.getComponent("minecraft:inventory")?.container;
@@ -69,6 +122,7 @@ export function toggleSusanoSword(player, manaPool) {
     const sword = new ItemStack(SWORD, 1);
     sword.lockMode = ItemLockMode.inventory;
     sword.keepOnDeath = true;
+    applySusanoSwordEnchantments(sword);
     // Keep the Catalyst selected through payment so unlimited mana still applies.
     inventory.setItem(swordSlot, sword);
     const tsukumoGranted = grantTsukumo(player, tsukumoSlot);
@@ -165,15 +219,21 @@ const FIRE_CUT = { radius: 7, excludeTypes: EXCLUDED_ENTITIES, stepForward: true
 const FIRE_SPIN = { radius: 14, excludeTypes: EXCLUDED_ENTITIES, shake: "0.35 0.35 rotational" };
 const MELEE_HEIGHT = 3;
 const LIGHTNING_RADIUS = 15;
-const LIGHTNING_DAMAGE = 22;
+const LIGHTNING_DAMAGE = 44;
 const LIGHTNING_INTERVAL = 4;
 const TNT_POWER = 4;
 const LIGHTNING_SHAKE_RADIUS = 16;
-const DIAMOND_HIT = 8;
-const NETHERITE_HIT = 9;
+// 2x Bedrock Netherite Sword (base hit 9 -> 18; enhanced fire slash 20), plus Sharpness / Fire Aspect / Knockback.
+const DOUBLE_NETHERITE_HIT = 18;
+const DOUBLE_NETHERITE_FIRE_HIT = 20;
+const SHARPNESS_PER_LEVEL = 1.25;
+const FIRE_ASPECT_SECONDS_PER_LEVEL = 4;
+const KNOCKBACK_HORIZ_PER_LEVEL = 0.65;
+const KNOCKBACK_VERT_BASE = 0.24;
+const KNOCKBACK_VERT_PER_LEVEL = 0.06;
 const BURN_SECONDS = 3;
 const FIRE_SLASH_PITCH = 0.9;
-const SWORD_COMBO_WEAR = 1;
+const SWORD_COMBO_WEAR = 3;
 const SWING_OPEN = "aethelgard.susano.swing_open";
 const SWING_RETURN = "aethelgard.susano.swing_return";
 
@@ -187,7 +247,7 @@ const STAGES = [
         lifetime: 36,
         poseTicks: 25,
         hitTick: 0,
-        damage: DIAMOND_HIT,
+        damage: DOUBLE_NETHERITE_HIT,
         swingSound: SWING_OPEN
     },
     {
@@ -198,7 +258,7 @@ const STAGES = [
         lifetime: 42,
         poseTicks: 30,
         hitTick: 0,
-        damage: DIAMOND_HIT,
+        damage: DOUBLE_NETHERITE_HIT,
         swingSound: SWING_RETURN
     },
     {
@@ -209,7 +269,7 @@ const STAGES = [
         lifetime: 32,
         poseTicks: 23,
         hitTick: 0,
-        damage: DIAMOND_HIT,
+        damage: DOUBLE_NETHERITE_HIT,
         swingSound: SWING_OPEN
     },
     {
@@ -222,7 +282,7 @@ const STAGES = [
         lifetime: 46,
         poseTicks: 39,
         hitTick: 7,
-        damage: NETHERITE_HIT,
+        damage: DOUBLE_NETHERITE_FIRE_HIT,
         burn: BURN_SECONDS,
         firePitch: FIRE_SLASH_PITCH
     },
@@ -235,7 +295,7 @@ const STAGES = [
         lifetime: 46,
         poseTicks: 35,
         hitTick: 7,
-        damage: NETHERITE_HIT,
+        damage: DOUBLE_NETHERITE_FIRE_HIT,
         burn: BURN_SECONDS,
         firePitch: 0.75
     },
@@ -248,15 +308,51 @@ const STAGES = [
         lifetime: 40,
         poseTicks: 32,
         hitTick: 9,
-        damage: NETHERITE_HIT,
+        damage: DOUBLE_NETHERITE_FIRE_HIT,
         burn: BURN_SECONDS,
         firePitch: FIRE_SLASH_PITCH
     },
     { lightningTick: 24, restart: 44, lifetime: 52, poseTicks: 42 }
 ];
 
+function readSwordCombatBonuses(player, baseDamage, stageBurn) {
+    let sharpness = 0;
+    let fireAspect = 0;
+    let knockback = 0;
+    try {
+        const held = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
+        if (held?.typeId === SWORD) {
+            const enchantable = held.getComponent("minecraft:enchantable");
+            if (enchantable) {
+                sharpness = enchantable.getEnchantment("minecraft:sharpness")?.level ?? 0;
+                fireAspect = enchantable.getEnchantment("minecraft:fire_aspect")?.level ?? 0;
+                knockback = enchantable.getEnchantment("minecraft:knockback")?.level ?? 0;
+            }
+        }
+    } catch {}
+    let totalDamage = baseDamage;
+    try {
+        const strength = player.getEffect("strength");
+        if (strength) {
+            for (let level = 0; level <= strength.amplifier; level++) {
+                totalDamage = Math.floor(totalDamage * 1.3 + 1);
+            }
+        }
+        const weakness = player.getEffect("weakness");
+        if (weakness) {
+            for (let level = 0; level <= weakness.amplifier; level++) {
+                totalDamage = Math.max(0, Math.floor(totalDamage * 0.8 - 0.5));
+            }
+        }
+    } catch {}
+    totalDamage += sharpness * SHARPNESS_PER_LEVEL;
+    const burnSeconds = Math.max(stageBurn ?? 0, fireAspect * FIRE_ASPECT_SECONDS_PER_LEVEL);
+    return { totalDamage, burnSeconds, knockback };
+}
+
 function applyImpact(player, stage) {
     const { style, side = 0, damage, burn } = stage;
+    const { totalDamage, burnSeconds, knockback } = readSwordCombatBonuses(player, damage, burn);
     const origin = player.location;
     const { x: pitch, y: yaw } = player.getRotation();
     const radians = Math.PI / 180;
@@ -287,7 +383,30 @@ function applyImpact(player, stage) {
                 (pos.x - center.x) ** 2 + (pos.z - center.z) ** 2 > style.radius ** 2
             )
                 continue;
-            if (applySkillMeleeHit(player, target, damage) && burn) target.setOnFire(burn);
+            if (applySkillMeleeHit(player, target, totalDamage)) {
+                if (burnSeconds > 0) {
+                    try {
+                        target.setOnFire(burnSeconds);
+                    } catch {}
+                }
+                if (knockback > 0 && !hasSafeguard(target)) {
+                    try {
+                        let kbX = pos.x - origin.x;
+                        let kbZ = pos.z - origin.z;
+                        const kbLen = Math.hypot(kbX, kbZ);
+                        if (kbLen > 0.01) {
+                            kbX /= kbLen;
+                            kbZ /= kbLen;
+                        } else {
+                            kbX = facingX;
+                            kbZ = facingZ;
+                        }
+                        const horiz = knockback * KNOCKBACK_HORIZ_PER_LEVEL;
+                        const vert = KNOCKBACK_VERT_BASE + knockback * KNOCKBACK_VERT_PER_LEVEL;
+                        target.applyKnockback({ x: kbX * horiz, z: kbZ * horiz }, vert);
+                    } catch {}
+                }
+            }
         } catch {
             /* Target left or despawned during the pulse. */
         }
@@ -422,6 +541,10 @@ export function updateSusanoGrip(player, mainhand) {
     const combo = combos.get(player.id);
     if (combo && system.currentTick - combo.start < STAGES[combo.index].poseTicks) return;
     if (idleGrips.has(player.id)) return;
+    try {
+        const held = mainhand.getItem();
+        if (held && applySusanoSwordEnchantments(held)) mainhand.setItem(held);
+    } catch {}
     player.playAnimation("animation.aethelgard.susano.hold", {
         controller: POSE_CONTROLLER,
         stopExpression: UNEQUIPPED,
@@ -574,9 +697,13 @@ world.beforeEvents.entityHurt.subscribe(event => {
 });
 world.afterEvents.playerSpawn.subscribe(({ player }) => {
     if (!combos.get(player.id)?.spent) removeSpentSusano(player);
+    ensureSusanoSwordEnchantments(player);
 });
 system.run(() => {
-    for (const player of world.getAllPlayers()) if (!combos.get(player.id)?.spent) removeSpentSusano(player);
+    for (const player of world.getAllPlayers()) {
+        if (!combos.get(player.id)?.spent) removeSpentSusano(player);
+        ensureSusanoSwordEnchantments(player);
+    }
 });
 
 world.afterEvents.playerSwingStart.subscribe(({ player, heldItemStack, swingSource }) => {

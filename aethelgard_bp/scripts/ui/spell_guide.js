@@ -1,4 +1,5 @@
 import { ActionFormData } from "@minecraft/server-ui";
+import { SPELL_COST } from "../core/mana.js";
 import { SKILL_NAMES } from "../core/skill_notifications.js";
 import { FIRE_CHARGE_CONFIG } from "../skills/fire_charge.js";
 
@@ -19,8 +20,9 @@ const TOPICS = [
     {
         title: { id: "Teleportasi Astral", en: SKILL_NAMES.astralTeleport },
         icon: "textures/ui/skills/astral_teleport",
-        id: "Pegang Catalyst, Susano'o Sword, atau Tsukumo. Bidik tujuan, tahan jongkok hingga HUD menampilkan TP+ (dua detik), lalu tekan Gunakan. Teleportasi gratis. Jika teleportasi ke atas dan tiba di udara, Slow Falling bertahan hingga kamu mendarat.",
-        en: "Hold the Catalyst, Susano'o Sword, or Tsukumo. Aim, crouch until the HUD shows TP+ (two seconds), then press Use. Teleporting is free. If you teleport upwards into open air, Slow Falling lasts until you land."
+        manaCost: SPELL_COST.astralTeleport,
+        id: `Pegang Catalyst, Susano'o Sword, atau Tsukumo. Bidik tujuan, tahan jongkok hingga HUD menampilkan TP+ (dua detik), lalu tekan Gunakan. Teleportasi membutuhkan ${SPELL_COST.astralTeleport} mana saat dieksekusi. Jika teleportasi ke atas dan tiba di udara, Slow Falling bertahan hingga kamu mendarat.`,
+        en: `Hold the Catalyst, Susano'o Sword, or Tsukumo. Aim, crouch until the HUD shows TP+ (two seconds), then press Use. Teleporting costs ${SPELL_COST.astralTeleport} mana when executed. If you teleport upwards into open air, Slow Falling lasts until you land.`
     },
     {
         skill: 0,
@@ -49,13 +51,13 @@ const TOPICS = [
     },
     {
         skill: 5,
-        id: "Rapal saat HP penuh. Api hitam membakar target hingga mati dan menyisakan setengah hati pada perapal. Merapal dengan HP di bawah maksimum menghabiskan mana dan membunuh perapal.",
-        en: "Cast at full health. The black flames burn targets until they die and leave the caster at half a heart. Casting below full health spends the mana and kills the caster."
+        id: "Mengorbankan 9 hati untuk merapal. Api hitam membakar target hingga mati. Jika sisa HP 9 hati atau kurang, mana tetap terpakai dan perapal langsung mati.",
+        en: "Costs 9 hearts to cast. The black flames burn targets until they die. Casting with 9 hearts or less spends the mana and kills the caster."
     },
     {
         skill: 6,
-        id: "Bekukan musuh serta proyektil seperti panah dan trisula di sekitar titik rapalan. Tekan Gunakan lagi untuk mengakhiri stasis lebih awal.",
-        en: "Freeze enemies and projectiles such as arrows and tridents around the casting point. Press Use again to end stasis early."
+        id: "Bekukan musuh serta proyektil seperti panah dan trisula di sekitar titik rapalan selama 1 menit. Tekan Gunakan lagi untuk mengakhiri stasis lebih awal.",
+        en: "Freeze enemies and projectiles such as arrows and tridents around the casting point for 1 minute. Press Use again to end stasis early."
     },
     {
         skill: 7,
@@ -95,7 +97,11 @@ export function buildGuideForm(session, skills, swordCost) {
     const topic = TOPICS[session.topic];
     const skill = skills[topic.skill];
     const title = topicTitle(topic, language, skills);
-    const cost = topic.sword ? swordCost + " Mana" : (skill?.costLabel ?? (skill && skill.manaCost + " Mana"));
+    const cost = topic.sword
+        ? swordCost + " Mana"
+        : topic.manaCost !== undefined
+          ? topic.manaCost + " Mana"
+          : (skill?.costLabel ?? (skill && skill.manaCost + " Mana"));
     const stats = cost ? "§b" + cost + "§r\n\n" : "";
     return form
         .title(GUIDE_PREFIX + title)

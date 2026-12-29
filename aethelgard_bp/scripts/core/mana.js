@@ -8,7 +8,9 @@ export const SPELL_COST = Object.freeze({
     solarBeam: 200,
     echoesOfRuin: 150,
     amaterasu: 400,
-    gravitationPull: 70,
+    chronosStasis: 350,
+    gravitationPull: 50,
+    astralTeleport: 30,
     susano: 1000
 });
 export const COMMAND_BLOCKS = new Set([

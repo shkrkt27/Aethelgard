@@ -227,7 +227,7 @@ export function createChronosVisuals({ spawnParticleSafe, MolangVariableMap }) {
         // Giant sweeping battlefield clock hands
         if (stasisAge % 2 === 0) {
             // Second hand sweeps one full 360-degree revolution every 10 seconds (200 ticks),
-            // while the hour hand sweeps across the full 5-minute stasis duration.
+            // while the hour hand sweeps across the full 1-minute stasis duration.
             const secondAngle = -HALF_PI + ((stasisAge % 200) / 200) * TWO_PI;
             const cosM = Math.cos(secondAngle),
                 sinM = Math.sin(secondAngle);

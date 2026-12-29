@@ -12,13 +12,15 @@
       "minecraft:hand_equipped": true,
       "minecraft:interact_button": "Astral Teleport",
       "aethelgard:astral_teleport": {},
-      "minecraft:damage": 0,
+      "minecraft:damage": 16,
+      "minecraft:enchantable": {"slot": "sword", "value": 30},
+      "minecraft:fire_resistant": {"value": true},
       "minecraft:tags": {
         "tags": ["minecraft:is_sword"]
       },
       "minecraft:can_destroy_in_creative": false,
       "minecraft:durability": {
-        "max_durability": 384,
+        "max_durability": 4062,
         "damage_chance": {"min": 0, "max": 0}
       }
     }

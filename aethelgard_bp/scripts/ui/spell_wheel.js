@@ -59,7 +59,7 @@ export const SPELL_WHEEL_SKILLS = Object.freeze([
         id: 6,
         name: SKILL_NAMES.chronosStasis,
         shortName: "Chronos",
-        manaCost: 450,
+        manaCost: SPELL_COST.chronosStasis,
         icon: "textures/ui/skills/chronos_stasis"
     }),
     Object.freeze({

@@ -18,6 +18,7 @@ const SPOKEN_CUE_END_SECONDS = 2.92;
 const RELEASE_AT = VOICE_AT + Math.ceil(SPOKEN_CUE_END_SECONDS * 20) + 2;
 const AMATERASU_CINEMATIC = Object.freeze({
     manaCost: SPELL_COST.amaterasu,
+    healthCost: 18, // 9 hearts (2 HP per heart)
     voiceAt: VOICE_AT,
     releaseAt: RELEASE_AT,
     // The red fade lasts 0.44s. The caster's wave starts after it has cleared.
@@ -111,13 +112,12 @@ export function createAmaterasuCinematic({ world, manaPool, activeCasting, ignit
             snapshot.playerId !== player.id
         )
             return false;
-        let health, before, fullHealth, mana;
+        let health, before, mana;
         try {
             if (player.dimension.id !== snapshot.dimensionId) return false;
             health = player.getComponent("minecraft:health");
             before = health?.currentValue;
-            fullHealth = health?.effectiveMax;
-            if (!(before > 0) || !Number.isFinite(fullHealth)) return false;
+            if (!(before > 0)) return false;
             mana = manaPool.get(player);
         } catch (e) {
             return false;
@@ -127,7 +127,8 @@ export function createAmaterasuCinematic({ world, manaPool, activeCasting, ignit
             playSoundFor(player, "note.bass", { pitch: 0.5 });
             return false;
         }
-        if (before < fullHealth) {
+        const remainingHealth = before - AMATERASU_CINEMATIC.healthCost;
+        if (remainingHealth <= 0) {
             if (!manaPool.spend(player, AMATERASU_CINEMATIC.manaCost)) return false;
             try {
                 if (player.kill()) return true;
@@ -138,7 +139,7 @@ export function createAmaterasuCinematic({ world, manaPool, activeCasting, ignit
             return false;
         }
         try {
-            if (health.setCurrentValue(1) === false) return false;
+            if (health.setCurrentValue(remainingHealth) === false) return false;
         } catch (e) {
             return false;
         }
@@ -147,11 +148,6 @@ export function createAmaterasuCinematic({ world, manaPool, activeCasting, ignit
                 health.setCurrentValue(before);
             } catch {}
             return false;
-        }
-        try {
-            player.removeEffect("absorption");
-        } catch {
-            /* No absorption to remove. */
         }
         const scene = { player, snapshot, age: 0, released: false };
         scenes.set(player.id, scene);

@@ -1117,8 +1117,8 @@ function computeEffectiveFallbackDamage(target, baseDamage, defense = getTargetD
     let damage = baseDamage;
     if (defense.susanoPieces > 0) {
         const toughnessReduction = getSusanoArmorMitigation(target);
-        // Match susano_armor.js exact rounding: Math.max(1, Math.round(raw * (1 - reduction) * 10) / 10)
-        damage = Math.max(1, Math.round(damage * (1 - toughnessReduction) * 10) / 10);
+        // Match susano_armor.js exact rounding: Math.max(0.05, Math.round(raw * (1 - reduction) * 100) / 100)
+        damage = Math.max(0.05, Math.round(damage * (1 - toughnessReduction) * 100) / 100);
     }
     const effectiveArmorPts = Math.max(defense.armorPts, defense.susanoPieces * 5);
     if (effectiveArmorPts > 0) {

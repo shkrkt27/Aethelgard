@@ -1,11 +1,12 @@
 import { distance } from "./spatial.js";
 import { isEntityValid as valid } from "./entity_utils.js";
+import { SPELL_COST } from "./mana.js";
 import { notifyInsufficientMana, notifySkill, SKILL_NAMES } from "./skill_notifications.js";
 import { playSoundAt, playSoundFor } from "./spell_audio.js";
 
 const TELEPORT_CONFIG = Object.freeze({
     range: 100,
-    manaCost: 0,
+    manaCost: SPELL_COST.astralTeleport,
     standingHeight: 1.82,
     halfWidth: 0.31,
     minTravel: 1,

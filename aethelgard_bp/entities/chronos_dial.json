@@ -44,7 +44,7 @@
       "minecraft:transient": {},
       "minecraft:timer": {
         "looping": false,
-        "time": 305,
+        "time": 65,
         "time_down_event": {"event": "aethelgard:despawn", "target": "self"}
       }
     },
